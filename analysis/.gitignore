@@ -5,3 +5,5 @@
 *.pt
 __pycache__/
 _build/
+# analysis/figures 는 README 에 띄우는 그림이라 넣음 (루트 .gitignore 의 figures/ 예외)
+!figures/
