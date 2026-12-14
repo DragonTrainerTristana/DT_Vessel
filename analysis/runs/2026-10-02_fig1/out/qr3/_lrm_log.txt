@@ -1,0 +1,4 @@
+2026-11-05 12:10:38 lrm qr3_ [off] s45 90ab3e0 docs(spec): interim three-seed verdict while the server is unreachable GPU=0
+2026-11-05 12:18:47 lrm qr3_ [comm] s45 90ab3e0 docs(spec): interim three-seed verdict while the server is unreachable GPU=0
+2026-11-05 13:20:29 off 끝 → /c/work/DT_Vessel_v3/Python/_repro_out_qr3/lrmb_qr3_off_s45.txt
+2026-11-05 13:26:07 comm 끝 → /c/work/DT_Vessel_v3/Python/_repro_out_qr3/lrmb_qr3_comm_s45.txt
