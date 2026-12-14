@@ -1,0 +1,10 @@
+curve_qr_off_s43_18M.txt rc=0
+curve_qr_off_s43_20M.txt rc=0
+curve_qr_off_s43_22M.txt rc=0
+curve_qr_off_s43_24M.txt rc=0
+curve_qr_off_s43_24.0517M.txt rc=0
+curve_qr_comm_s43_18M.txt rc=0
+curve_qr_comm_s43_20M.txt rc=0
+curve_qr_comm_s43_22M.txt rc=0
+curve_qr_comm_s43_24M.txt rc=0
+curve_qr_comm_s43_24.0517M.txt rc=0
