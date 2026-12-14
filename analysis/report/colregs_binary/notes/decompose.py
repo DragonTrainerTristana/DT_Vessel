@@ -10,8 +10,9 @@ import re
 import statistics as st
 from pathlib import Path
 
-OUT = Path(__file__).resolve().parents[2] / '2026-10-02_fig1' / 'out'   # analysis/runs/2026-10-02_fig1/out
+OUT = Path(__file__).resolve().parents[3] / 'results'   # analysis/results (2026-NEW 구조)
 SEEDS = {43: 'qr', 44: 'qr2', 45: 'qr3'}
+DIRS = {43: 'seed43_qr', 44: 'seed44_qr2', 45: 'seed45_qr3'}
 ARMS = ('off', 'comm')
 T2 = 4.303                       # t(0.975, df 2)
 NOISE = re.compile(r'경과|dec/s|UserWarning|untyped_storage')
@@ -22,7 +23,7 @@ NUM = r'([-+]?\d+(?:\.\d+)?)'
 
 def read(kind, seed, arm):
     d = SEEDS[seed]
-    return (OUT / d / f'{kind}_{d}_{arm}_s{seed}.txt').read_text(encoding='utf-8').splitlines()
+    return (OUT / DIRS[seed] / f'{kind}_{d}_{arm}_s{seed}.txt').read_text(encoding='utf-8').splitlines()
 
 
 def pick(L, tag, contains=''):
