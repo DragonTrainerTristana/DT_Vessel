@@ -5,7 +5,8 @@ scripts/     코드 전부
   Python/      학습·평가·실행기 (Fig1 실행기 = Python/runs_fig1/2026-10-02_fig1/_run_f.sh)
   Unity/       Unity 시뮬레이터 C# (Agent · Navigation · Management)
   docs/        설계 문서·판정 기준 스펙 (docs/superpowers/specs/2026-11-02-author-goals-criteria.md)
-analysis/    결과·분석
+analysis/    결과·분석 — 그림과 설명은 analysis/README.md
+  figures/     학습 곡선·지표 비교 그림
   results/     시드별 결과: seed43_qr · seed44_qr2 · seed45_qr3 · seed43_try1_golden
   report/      이진 COLREGs 분석 보고서 (colregs_binary/report.md + PDF)
   notes/       실행 기록 runnote.txt · 실행 안내 HANDOFF.md · 실행 래퍼 qr_run.sh
