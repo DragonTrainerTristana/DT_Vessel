@@ -84,7 +84,10 @@ else
 fi
 BC_DECAY=3000000                        # 스펙 §4-1 흉내 보조손실 1.0 → 0, 3M 결정
 JOBS=${VESSEL_F_JOBS:-8}
-EVAL_JOBS=${VESSEL_F_EVAL_JOBS:-$JOBS}   # ★2026-11-03 평가·곡선 단계만의 동시 실행 수(학습 단계는 JOBS 그대로). GPU 1장: JOBS=1 · EVAL_JOBS=3(평가 1개 ≈ 1.1 GB)
+# ★2026-12-18 저자 결정: 평가·곡선은 한 번에 1개로 고정. 동시 실행(qr2 연장·qr3)이 순차보다 느렸음(곡선 단계 55.5k → 43.5k dec/s,
+#   analysis 9ec76c2 analysis/runs/2026-12-18_speed). 결과 숫자는 안 바뀜(평가마다 시드 999 고정). 1 이 아닌 값을 주면 멈춤
+EVAL_JOBS=1
+[ "${VESSEL_F_EVAL_JOBS:-1}" = 1 ] || { echo "★멈춤: VESSEL_F_EVAL_JOBS=$VESSEL_F_EVAL_JOBS — 2026-12-18 부터 평가 동시 실행 1 고정"; exit 1; }
 GPU_CAP=${VESSEL_F_GPU_CAP:-2}          # GPU 한 장에 이 배치 런 2개까지(09-29 '한 장에 ON 3개 = 정지' 기록)
 EVAL_GPU_CAP=${VESSEL_F_EVAL_GPU_CAP:-$GPU_CAP}   # ★2026-11-03 평가·곡선 단계만의 GPU 한 장당 개수(VESSEL_F_GPU 가 목록이거나 자동일 때만 씀. 번호 하나면 개수 검사 없음 = 기존과 같음)
 _busy=$(powershell -NoProfile -Command "Get-CimInstance Win32_Process -Filter \"Name='python.exe'\" | Select-Object -ExpandProperty CommandLine" 2>/dev/null | grep -c "vessel_gym_train\|dagger_init\|eval_ckpt\|comm_codec")   # 규칙 배 평가(eval_scripted)는 같이 돌아도 됨
