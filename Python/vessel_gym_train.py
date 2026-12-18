@@ -888,6 +888,13 @@ def main():
     _trunc_boot = cfg.TIMEOUT_BOOTSTRAP
     _grad_tele = cfg.GRAD_TELEMETRY   # 모듈별 grad norm·clip 계수 (진단 전용)
     _gacc = {}
+    # ★2026-12-18 속도(기본 끔 = 비트동일): DEFER = grad norm 을 미니배치마다 float() 로 받지 않고 GPU 에 float64 로 더해
+    #   update 끝에 한 번 .tolist() — 같은 float32 norm 을 같은 순서로 double 덧셈 → [grad] 줄 글자 같음. VALIDATE_ARGS=0 = Normal 인자 검사 끔
+    _gdefer = _grad_tele and cfg.GRAD_TELEMETRY_DEFER
+    _GK = ('ctr', 'cri', 'msg', 'comm', 'aux', 'total', 'clip')
+    _gacc_t = None
+    if not cfg.VALIDATE_ARGS:
+        torch.distributions.Distribution.set_default_validate_args(False)
     # ★2026-09-26 구간 시간 측정 (VESSEL_TIMING=1, 기본 0 = stdout 한 글자도 안 바뀜). rollout / update 벽시계를 따로 재서
     #   5-update 로그 줄 끝에 붙인다. cuda.synchronize 는 계산·RNG 를 건드리지 않는다(측정 전용). 기본 0 이면 호출 자체가 없음.
     _timing = cfg.TIMING
@@ -1405,6 +1412,9 @@ def main():
                     if _grad_tele:
                         def _gn(ps):
                             _s = [(_p.grad.detach().float() ** 2).sum() for _p in ps if _p.grad is not None]
+                            if _gdefer:
+                                return (torch.stack(_s).sum().sqrt().double() if _s
+                                        else torch.zeros((), dtype=torch.float64, device=device))
                             return float(torch.stack(_s).sum().sqrt()) if _s else 0.0   # OFF 팔은 msg grad 없음
                         _gt = {'ctr': _gn(policy.ctr_actor.parameters()),
                                'cri': _gn(policy.critic.parameters()),
@@ -1415,9 +1425,14 @@ def main():
                                                      'role_decoder', 'state_recon')
                                            for _p in _m.parameters()]),
                                'total': _gn(policy.parameters())}
-                        _gt['clip'] = min(1.0, cfg.MAX_GRAD_NORM / max(_gt['total'], 1e-12))
-                        for _k, _v in _gt.items():
-                            _gacc[_k] = _gacc.get(_k, 0.0) + _v
+                        if _gdefer:   # 아래 min/max 와 같은 double 연산
+                            _gt['clip'] = torch.clamp(cfg.MAX_GRAD_NORM / torch.clamp(_gt['total'], min=1e-12), max=1.0)
+                            _gv = torch.stack([_gt[_k] for _k in _GK])
+                            _gacc_t = _gv if _gacc_t is None else _gacc_t + _gv
+                        else:
+                            _gt['clip'] = min(1.0, cfg.MAX_GRAD_NORM / max(_gt['total'], 1e-12))
+                            for _k, _v in _gt.items():
+                                _gacc[_k] = _gacc.get(_k, 0.0) + _v
                         _gacc['n'] = _gacc.get('n', 0) + 1
                     # ★2026-09-07 모듈별 clip (VESSEL_CLIP_PER_MODULE=1, 기본 0 = 기존 동작 비트동일).
                     #   왜 — clip_grad_norm_(policy.parameters()) 는 *전체를 한 벡터*로 보고 자른다.
@@ -1449,6 +1464,9 @@ def main():
 
             if _grad_tele and _gacc.get('n'):
                 _n = _gacc['n']
+                if _gdefer:
+                    _gacc.update(zip(_GK, _gacc_t.tolist()))
+                    _gacc_t = None
                 print('[grad] upd=%d  norm  ctr=%.3f  cri=%.3f  msg=%.3f  comm=%.4f  aux=%.3f  total=%.3f'
                       '  | clip=%.4f  → ctr 실효 스텝 = ctr×clip = %.4f' % (
                           update_i, _gacc['ctr'] / _n, _gacc['cri'] / _n, _gacc['msg'] / _n, _gacc['comm'] / _n,
