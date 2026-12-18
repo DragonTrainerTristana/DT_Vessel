@@ -1,0 +1,40 @@
+{
+ "mode": "eval",
+ "argv": [
+  "C:\\work\\DT_Vessel_v3\\Python\\eval\\eval_ckpt.py",
+  "--ckpt",
+  "C:/Users/sengh/VESSEL_checkpoints/comm_intent/qr_off_s43.pt",
+  "--arm",
+  "ON",
+  "--envs",
+  "256",
+  "--eval_decisions",
+  "300",
+  "--burnin",
+  "200",
+  "--drain",
+  "0",
+  "--seed",
+  "999"
+ ],
+ "torch": "2.6.0+cu124",
+ "device": "NVIDIA GeForce RTX 3060",
+ "plain": false,
+ "no_validate": false,
+ "burnin_window": {
+  "dec_per_s": 64412.16944707831,
+  "E": 256,
+  "N": 16,
+  "win": 100,
+  "peak_mem_alloc_MB": 493.4404296875,
+  "peak_mem_reserved_MB": 816.0
+ },
+ "eval_window": {
+  "dec_per_s": 53344.08341622544,
+  "E": 256,
+  "N": 16,
+  "win": 100,
+  "peak_mem_alloc_MB": 470.93115234375,
+  "peak_mem_reserved_MB": 836.0
+ }
+}

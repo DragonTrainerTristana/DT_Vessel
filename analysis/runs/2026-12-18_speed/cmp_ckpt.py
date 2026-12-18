@@ -27,5 +27,10 @@ for key in ('model_state_dict', 'optimizer_state_dict', 'value_norm', 'steps'):
         y = fb[k]
         same = torch.equal(x, y) if torch.is_tensor(x) and torch.is_tensor(y) else x == y
         if not same:
-            diff.append(f'{key}.{k}')
+            if torch.is_tensor(x) and torch.is_tensor(y) and x.shape == y.shape and x.is_floating_point():
+                d = (x.double() - y.double()).abs()
+                r = d / y.double().abs().clamp_min(1e-30)
+                diff.append(f'{key}.{k}[다른 원소 {int((x != y).sum())}/{x.numel()}, 최대 |차| {float(d.max()):.3g}, 최대 상대 {float(r.max()):.3g}]')
+            else:
+                diff.append(f'{key}.{k}')
 print(('비트 같음' if not diff else '다름') + f' — 비교 {n}개, 다른 것 {len(diff)}개' + (': ' + ', '.join(diff[:8]) if diff else ''))

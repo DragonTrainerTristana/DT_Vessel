@@ -1,0 +1,8 @@
+base vs base2(대조): 비트 같음 — 비교 787개, 다른 것 0개
+base vs tog: 다름 — 비교 787개, 다른 것 1개: optimizer_state_dict.state.0.exp_avg
+a4_base.csv vs base2: 같음
+a4_base.csv vs tog: 같음
+a4_base_aux.csv vs base2: 같음
+a4_base_aux.csv vs tog: 같음
+a4_base_ep.csv vs base2: 같음
+a4_base_ep.csv vs tog: 같음

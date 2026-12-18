@@ -1,9 +1,9 @@
 #!/bin/bash
 # 2026-12-18 B4 — 본평가 집계 방식(창 안 시작 + drain 끝까지) 검토 자료. 학습·평가 코드 안 바꿈, 판정·그림 안 바꿈(저자 요청 2번, '지금은 바꾸지 말 것').
-# Windows DESKTOP Git Bash, _run_speed.sh 가 끝난 뒤(또는 안 돌 때) 한 줄:
+# Windows DESKTOP Git Bash, 다른 학습·평가가 안 돌 때 한 줄(VESSEL_PY 필요):
 #   bash ~/Dropbox/Private_Paper_Project/0702_NewVessel/runs/2026-12-18_speed/_run_eplog.sh
 # 하는 일(GPU 1장, 약 1 h): qr_ s43 off·comm 끝 모델을 주 평가(lrm) 명령 그대로 + --drain 4500(최대 에피소드 길이 = 시간초과 4500)으로 1번씩.
-#   eplog.py 가 끝난 에피소드마다 (배, 시작, 끝, 결과)를 적음 → eplog_bias.py 가 창 길이 W · drain 상한 D 별 집계를 같은 실행에서 흉내 냄
+#   eplog.py 가 끝난 에피소드마다 (배, 시작, 끝, 결과)를 적음 → eplog_bias.py 가 (1) burn-in 안정화(시작 step 구간별 비율) (2) 창 길이 W · drain 상한 D 별 집계를 같은 실행에서 흉내 냄
 #   (eval_ckpt 의 counted 게이트·drain 규칙 그대로, Mac 작은 실행에서 평가 출력 에피소드 수·비율과 같음 확인).
 # 다른 학습·평가 python 이 돌거나 _run_speed.sh 가 안 끝났으면 이 스크립트만 끝남(다른 프로세스 안 건드림).
 set -u
@@ -18,8 +18,6 @@ CODEC=$CLONE/Python/_repro_out_qr/_codec_choice.txt
 _busy=$(powershell -NoProfile -Command "Get-CimInstance Win32_Process -Filter \"Name='python.exe'\" | Select-Object -ExpandProperty CommandLine" 2>/dev/null \
   | grep -c "vessel_gym_train\|eval_ckpt\|eval_scripted\|dagger_init\|comm_codec\|eval_mean")
 [ "${_busy:-0}" -eq 0 ] || { echo "★멈춤: 학습·평가 python ${_busy}개 도는 중 — 그것들은 그대로 두고 이 스크립트만 끝냄"; exit 1; }
-if [ -f "$HERE/out/phases.txt" ] && ! grep -q " 끝$" "$HERE/out/phases.txt"; then
-  echo "★멈춤: _run_speed.sh 가 안 끝남(out/phases.txt 에 '끝' 없음) — 끝난 뒤 다시"; exit 1; fi
 [ -x "$PY" ] && [ -f "$SCR" ] || { echo "★멈춤: python($PY) 또는 $SCR 없음"; exit 1; }
 [ -e "$O" ] && { echo "★멈춤: $O 가 이미 있음 — 옮기거나 지운 뒤 다시"; exit 1; }
 mkdir -p "$O"

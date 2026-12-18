@@ -1,0 +1,57 @@
+[eval] ckpt=qr_off_s43.pt ver=YUGIOH-2026-09-10 arm=ON msg_dim=6 attention=True pos_ground=True central_critic=True state_recon=0.05 radar=bottleneck/leaky msg_ln=True token_gain=8.0 agg=sum msg_gain=1.0 shared_enc=all moe=1/1.0/1 dyn=imo obst=none radar=56.0 sim=33keys comm_ext=1 fields=state groups=state+role latent=0.0 partner_range=56.0 aux=0.0 comm_range=300.0 max_partners=8 snapshot=yes
+[eval] [!] max_partners 요청 4 ≠ 학습 8 → 학습값으로 맞춤
+[eval] envs=256 vessels=16 ring=1.0 crossing=0 comm_range=300.0 reward_range=56.0 farfield=0.0 perpair=-0.15^3.0 seed=999 dyn=imo obst=none
+  [qr_off_s43.pt] burn-in 35/700 결정 (5%) 경과 0.0분 ETA ~0.8분
+  [qr_off_s43.pt] burn-in 70/700 결정 (10%) 경과 0.1분 ETA ~0.7분
+  [qr_off_s43.pt] burn-in 105/700 결정 (15%) 경과 0.1분 ETA ~0.7분
+  [qr_off_s43.pt] burn-in 140/700 결정 (20%) 경과 0.2분 ETA ~0.8분
+[speed] burnin_window E=256 28600 dec/s
+  [qr_off_s43.pt] burn-in 175/700 결정 (25%) 경과 0.6분 ETA ~1.7분
+  [qr_off_s43.pt] 23576 dec/s, ETA ~122s
+  [qr_off_s43.pt] burn-in 210/700 결정 (30%) 경과 0.6분 ETA ~1.4분
+  [qr_off_s43.pt] burn-in 245/700 결정 (35%) 경과 0.6분 ETA ~1.2분
+  [qr_off_s43.pt] burn-in 280/700 결정 (40%) 경과 0.7분 ETA ~1.0분
+  [qr_off_s43.pt] 평가    315/700 결정 (45%) 경과 0.7분 ETA ~0.9분
+  [qr_off_s43.pt] 평가    350/700 결정 (50%) 경과 0.8분 ETA ~0.8분
+  [qr_off_s43.pt] 평가    385/700 결정 (55%) 경과 0.8분 ETA ~0.7분
+  [qr_off_s43.pt] 평가    420/700 결정 (60%) 경과 0.9분 ETA ~0.6분
+[speed] eval_window E=256 20981 dec/s
+  [qr_off_s43.pt] 평가    455/700 결정 (65%) 경과 1.4분 ETA ~0.8분
+  [qr_off_s43.pt] 평가    490/700 결정 (70%) 경과 1.5분 ETA ~0.6분
+  [qr_off_s43.pt] 평가    525/700 결정 (75%) 경과 1.5분 ETA ~0.5분
+  [qr_off_s43.pt] 평가    560/700 결정 (80%) 경과 1.6분 ETA ~0.4분
+  [qr_off_s43.pt] 평가    595/700 결정 (85%) 경과 1.6분 ETA ~0.3분
+  [qr_off_s43.pt] 평가    630/700 결정 (90%) 경과 1.7분 ETA ~0.2분
+  [qr_off_s43.pt] 평가    665/700 결정 (95%) 경과 1.7분 ETA ~0.1분
+   [censored] 창 끝 미완 에피소드 1067개 (전체 미완 4094개, 평균 진행 173결정), 집계 제외 (--drain N 으로 마감 가능)
+   [run] burnin=300 dec=400 drain=0 ring=1.0 crossing=0 seed=999 envs=256 vessels=16 maxp=8 dev=cuda
+   [조율/레이더 안 ≤56m] 양보-유지 쌍결정 n=78042  보완(양보 우현+유지 유지)=  7.4%  양보 우현= 73.5%  유지 유지= 11.2%  유지 좌현= 15.1%  둘 다 유지=  1.5%
+   [조율/레이더 안 ≤56m] HeadOn 쌍결정 n=2780  둘 다 우현= 63.6%  | 역할 붙은 쌍 n=118932  역할 맞물림= 79.0%
+   [조율/레이더 밖 56-300m] 양보-유지 쌍결정 n=654898  보완(양보 우현+유지 유지)= 18.4%  양보 우현= 44.4%  유지 유지= 41.9%  유지 좌현= 33.3%  둘 다 유지= 11.8%
+   [조율/레이더 밖 56-300m] HeadOn 쌍결정 n=119445  둘 다 우현= 20.0%  | 역할 붙은 쌍 n=820923  역할 맞물림= 96.6%
+   [조율/충돌 분해] 선박충돌 배 n=24 (직전 결정의 가장 가까운 상대 기준, 실제 타각)  다선(위험 상대≥2)=41.7%
+   [조율/충돌 분해] 내가 양보선: 미행동= 0.0% 행동+상대 유지= 0.0% 행동+상대도 회피= 4.2% | 내가 유지선: 회피= 0.0% 고수+상대 미행동= 0.0% 고수+상대 행동= 0.0%
+   [조율/충돌 분해] HeadOn 둘 다 우현= 4.2% 아님= 0.0% | 추월= 0.0% 역할 없음=50.0%
+qr_off_s43.pt              | arm=ON     | goal=  0.0%  vColl=100.0%  oColl=  0.0%  TO=  0.0%  | 24 eps || [goal-ep] fuel=   nan  headTravel=   nandeg  minSep=  nanm  len=  nan  | allMinSep= 10.4m || epReward= -566.47  colregs=0.4524  colregsOK= 40.9%  (n=293464) || sit1= 96.8%(n=5513) sit2=  1.4%(n=134383) sit3= 77.1%(n=125433) sit4= 57.3%(n=28135)
+   [encounter-COLREGs/실제타각] C= 38.1%  (3133/8227 조우)  HeadOn(R14)= 78.5%(n=293)  StandOn(R17)=  4.8%(n=3637)  GiveWay(R15/16)= 62.8%(n=3042)  Overtake(R13)= 65.3%(n=1255)
+   [encounter-COLREGs/명령타각] C= 36.8%  (3030/8227 조우)  HeadOn(R14)= 94.2%(n=293)  StandOn(R17)=  0.0%(n=3637)  GiveWay(R15/16)= 64.8%(n=3042)  Overtake(R13)= 62.5%(n=1255)
+   [encounter-minPass]  전체= 36.6m   HeadOn(R14)= 33.7m  StandOn(R17)= 36.9m  GiveWay(R15/16)= 35.4m  Overtake(R13)= 38.8m
+   [pair-COLREGs/실제타각] C= 32.2%  (2118/6581 조우)  HeadOn(R14)= 63.9%(n=208)  StandOn(R17)=  2.1%(n=3061)  GiveWay(R15/16)= 55.2%(n=2841)  Overtake(R13)= 74.7%(n=471)
+   [pair-detail] 통과최소거리 중앙  31.7m | 첫 변침(|δ̄|>0.2)까지 중앙   0.4s | 무변침 조우  1.0%
+   [pair-heading/Δψ>=   5deg] C= 49.7%  HeadOn= 88.5%(n=208)  StandOn= 10.0%(n=3061)  GiveWay= 84.0%(n=2841)  Overtake= 83.0%(n=471)
+   [pair-heading/Δψ>=  10deg] C= 54.5%  HeadOn= 76.9%(n=208)  StandOn= 25.6%(n=3061)  GiveWay= 80.4%(n=2841)  Overtake= 76.4%(n=471)
+   [pair-heading/Δψ>=  15deg] C= 60.0%  HeadOn= 68.3%(n=208)  StandOn= 44.1%(n=3061)  GiveWay= 74.9%(n=2841)  Overtake= 69.6%(n=471)
+   [pair-heading/Δψ>=  20deg] C= 63.4%  HeadOn= 57.2%(n=208)  StandOn= 58.4%(n=3061)  GiveWay= 69.5%(n=2841)  Overtake= 62.0%(n=471)
+   [pair-heading/Δψ>=  30deg] C= 64.1%  HeadOn= 39.9%(n=208)  StandOn= 74.9%(n=3061)  GiveWay= 56.8%(n=2841)  Overtake= 48.6%(n=471)
+   [null-baseline] 조우 없는 배의 |목표대비 오프셋| 중앙   3.6deg  (<=5° 62.4%  <=10° 77.5%  <=20° 91.2%)
+   [pair-heading/raw] 양보역할 Δψ 중앙  +33.4deg (우현+) | 유지역할 |Δψ| 중앙  16.8deg
+   [Rule8/침로or속력>=  5deg] C= 84.4%  HeadOn= 88.5%(n=208, 속력만= 0.0%)  GiveWay= 84.3%(n=2841, 속력만= 0.4%)  Overtake= 83.2%(n=471, 속력만= 0.2%)
+   [Rule8/침로or속력>= 10deg] C= 80.0%  HeadOn= 76.9%(n=208, 속력만= 0.0%)  GiveWay= 80.8%(n=2841, 속력만= 0.4%)  Overtake= 76.6%(n=471, 속력만= 0.2%)
+   [Rule8/침로or속력>= 20deg] C= 68.2%  HeadOn= 57.2%(n=208, 속력만= 0.0%)  GiveWay= 70.0%(n=2841, 속력만= 0.5%)  Overtake= 62.6%(n=471, 속력만= 0.6%)
+   [GiveWay/진입DCPA층화 Rule8@10deg] 0-10m= 93.1%(n=648)  10-20m= 85.4%(n=739)  20-35m= 78.3%(n=799)  35-m= 66.6%(n=655)
+   [StandOn/null대조] n=3061  null중앙(P50)=  9.4%  P75= 22.7%  P90= 53.2%  P95= 77.4%
+   [StandOn/null대조] 유지역할 |Δψ| 중앙  23.9deg  vs  무조우 같은길이 창 중앙   3.9deg  (비 6.19x)
+   [StandOn/null대조] null 창 표본(길이버킷별) {0: 1860, 1: 2748, 2: 4462, 3: 4732}
+   [fuel-diag] fuel_per_progress_m=2.2125  headTravel_per_len=  -  deg  fleet_fuel_per_arrival=  -    n_all=24  (fuel_sum=3628.0 progress_m=1640 n_goal=0)
+   [role-promise] judged n=2817  roleKeptSafe=  7.1%  both_comply=  9.4%  safe= 80.4%  pair_coll=142  discarded=2686  started=9614  pair_enc_per_ship_ep=801.167  (rule: gw/ho stbd>=10deg port<=5deg, so |dpsi|<=10deg before 17b, safe>=24m)
+   [role-promise/v2] judged n=11822  roleKeptSafe= 71.3%  both_comply= 71.3%  safe= 92.6%  pair_coll=243  discarded=1214  started=15350  resolved=9639  pair_enc_per_ship_ep=1279.167  (judge=v2)

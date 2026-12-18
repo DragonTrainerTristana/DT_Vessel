@@ -1,0 +1,229 @@
+{
+ "mode": "eval",
+ "argv": [
+  "C:\\work\\DT_Vessel_v3\\Python\\eval\\eval_ckpt.py",
+  "--ckpt",
+  "C:/Users/sengh/VESSEL_checkpoints/comm_intent/qr_off_s43.pt",
+  "--arm",
+  "ON",
+  "--envs",
+  "256",
+  "--eval_decisions",
+  "400",
+  "--burnin",
+  "300",
+  "--drain",
+  "0",
+  "--seed",
+  "999"
+ ],
+ "torch": "2.6.0+cu124",
+ "device": "NVIDIA GeForce RTX 3060",
+ "plain": false,
+ "no_validate": false,
+ "burnin_window": {
+  "sync_sites_per_unit": {
+   "tolist @ networks.py:175": 2.0,
+   "__bool__ @ networks.py:879": 2.0,
+   "tolist @ vessel_gym.py:1911": 1.0,
+   "__bool__ @ networks.py:884": 1.0
+  },
+  "sync_cost_per_unit": {
+   "__bool__ @ networks.py:879": {
+    "calls": 2.0,
+    "blocked_ms": 4.373247999999985,
+    "gpu_idle_after_ms": 0.0
+   },
+   "tolist @ networks.py:175": {
+    "calls": 2.0,
+    "blocked_ms": 0.2347499999999857,
+    "gpu_idle_after_ms": 0.0
+   },
+   "tolist @ vessel_gym.py:1911": {
+    "calls": 1.0,
+    "blocked_ms": 0.17550200000003013,
+    "gpu_idle_after_ms": 0.0
+   },
+   "__bool__ @ networks.py:884": {
+    "calls": 1.0,
+    "blocked_ms": 0.0832880000000377,
+    "gpu_idle_after_ms": 0.0
+   }
+  },
+  "units": 50,
+  "wall_ms_per_unit": 143.21666199946776,
+  "gpu_busy_pct": null,
+  "gpu_ms_per_unit": null,
+  "host_sync_like_per_unit": {
+   "aten::_local_scalar_dense": 9.0,
+   "aten::item": 9.0
+  },
+  "ranges_per_unit": {
+   "env.step": {
+    "calls": 1.0,
+    "cpu_ms": 96.35830599999996,
+    "gpu_ms": 96.41640000000001
+   },
+   "env._radar": {
+    "calls": 1.54,
+    "cpu_ms": 30.383095999999927,
+    "gpu_ms": 35.39986000000001
+   },
+   "comm_gather": {
+    "calls": 1.0,
+    "cpu_ms": 27.96781400000002,
+    "gpu_ms": 29.437980000000003
+   },
+   "mod.ControlActor": {
+    "calls": 1.0,
+    "cpu_ms": 17.855820000000037,
+    "gpu_ms": 16.300919999999998
+   },
+   "mod.RadarEncoder": {
+    "calls": 5.48,
+    "cpu_ms": 15.205685999999975,
+    "gpu_ms": 23.261899999999997
+   },
+   "mod.MessageActor": {
+    "calls": 1.0,
+    "cpu_ms": 13.847280000000046,
+    "gpu_ms": 15.919379999999997
+   },
+   "env._reward": {
+    "calls": 1.0,
+    "cpu_ms": 11.469970000000046,
+    "gpu_ms": 6.62862
+   },
+   "env._substep": {
+    "calls": 10.0,
+    "cpu_ms": 9.875285999999937,
+    "gpu_ms": 9.923820000000017
+   },
+   "env._respawn": {
+    "calls": 0.54,
+    "cpu_ms": 1.763846000000006,
+    "gpu_ms": 1.7701999999999998
+   },
+   "env._build_obs": {
+    "calls": 1.0,
+    "cpu_ms": 1.1842220000000396,
+    "gpu_ms": 1.2017599999999995
+   }
+  },
+  "dec_per_s": 28600.024206786933,
+  "E": 256,
+  "N": 16,
+  "win": 50,
+  "peak_mem_alloc_MB": 493.4404296875,
+  "peak_mem_reserved_MB": 816.0
+ },
+ "eval_window": {
+  "sync_sites_per_unit": {
+   "tolist @ networks.py:175": 2.0,
+   "__bool__ @ networks.py:879": 2.0,
+   "tolist @ vessel_gym.py:1911": 1.0,
+   "tolist @ eval_ckpt.py:792": 1.0,
+   "__bool__ @ networks.py:884": 1.0,
+   "tolist @ eval_ckpt.py:701": 1.0
+  },
+  "sync_cost_per_unit": {
+   "__bool__ @ networks.py:879": {
+    "calls": 2.0,
+    "blocked_ms": 0.3328659999998106,
+    "gpu_idle_after_ms": 0.0
+   },
+   "tolist @ networks.py:175": {
+    "calls": 2.0,
+    "blocked_ms": 0.2144799999998134,
+    "gpu_idle_after_ms": 0.0
+   },
+   "tolist @ eval_ckpt.py:792": {
+    "calls": 1.0,
+    "blocked_ms": 0.2084719999999989,
+    "gpu_idle_after_ms": 0.0
+   },
+   "tolist @ vessel_gym.py:1911": {
+    "calls": 1.0,
+    "blocked_ms": 0.17679800000003623,
+    "gpu_idle_after_ms": 0.0
+   },
+   "tolist @ eval_ckpt.py:701": {
+    "calls": 1.0,
+    "blocked_ms": 0.15567600000007137,
+    "gpu_idle_after_ms": 0.0
+   },
+   "__bool__ @ networks.py:884": {
+    "calls": 1.0,
+    "blocked_ms": 0.07030200000009904,
+    "gpu_idle_after_ms": 0.0
+   }
+  },
+  "units": 50,
+  "wall_ms_per_unit": 195.22023800062016,
+  "gpu_busy_pct": null,
+  "gpu_ms_per_unit": null,
+  "host_sync_like_per_unit": {
+   "aten::_local_scalar_dense": 9.0,
+   "aten::item": 9.0
+  },
+  "ranges_per_unit": {
+   "env.step": {
+    "calls": 1.0,
+    "cpu_ms": 99.57846000000012,
+    "gpu_ms": 99.59024
+   },
+   "comm_gather": {
+    "calls": 1.0,
+    "cpu_ms": 32.38797999999997,
+    "gpu_ms": 32.554140000000004
+   },
+   "env._radar": {
+    "calls": 1.74,
+    "cpu_ms": 30.52512800000009,
+    "gpu_ms": 36.101220000000005
+   },
+   "mod.RadarEncoder": {
+    "calls": 9.48,
+    "cpu_ms": 23.93626999999988,
+    "gpu_ms": 27.831920000000018
+   },
+   "mod.ControlActor": {
+    "calls": 1.0,
+    "cpu_ms": 19.871174000000046,
+    "gpu_ms": 19.619360000000004
+   },
+   "mod.MessageActor": {
+    "calls": 1.0,
+    "cpu_ms": 19.536191999999843,
+    "gpu_ms": 19.575420000000005
+   },
+   "env._reward": {
+    "calls": 1.0,
+    "cpu_ms": 12.079274000000028,
+    "gpu_ms": 6.596759999999998
+   },
+   "env._substep": {
+    "calls": 10.0,
+    "cpu_ms": 9.973921999999957,
+    "gpu_ms": 10.036619999999997
+   },
+   "env._respawn": {
+    "calls": 0.74,
+    "cpu_ms": 3.011177999999958,
+    "gpu_ms": 3.01602
+   },
+   "env._build_obs": {
+    "calls": 1.0,
+    "cpu_ms": 1.1927039999999376,
+    "gpu_ms": 1.20484
+   }
+  },
+  "dec_per_s": 20981.43123863515,
+  "E": 256,
+  "N": 16,
+  "win": 50,
+  "peak_mem_alloc_MB": 454.150390625,
+  "peak_mem_reserved_MB": 836.0
+ },
+ "total_wall_s": 105.74607079999987
+}

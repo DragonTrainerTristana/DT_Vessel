@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""eplog_bias.py <eplog.csv> <burnin> <eval_decisions> [label] — 창 길이 W·drain 상한 D 별로 '평가가 세는 에피소드'를 그대로 흉내 내
+"""eplog_bias.py <eplog.csv> <burnin> <eval_decisions> [label] — (1) burn-in 안정화(시작 구간별 결과 비율) (2) 창 길이 W·drain 상한 D 별로 '평가가 세는 에피소드'를 그대로 흉내 내
 결과 비율이 얼마나 치우치는지 (2026-12-18, 저자 요청 2번). 표준 라이브러리만.
 
 세는 규칙 = eval_ckpt 그대로: 배마다 burn-in 뒤 첫 종료 에피소드는 뺌(counted 게이트) · 창 [burnin, burnin+W) 안에서 끝난 것
@@ -81,5 +81,33 @@ def report(path, burnin, window, label='', P=print):
             P(f'- W {W}: 창 끝 진행 중 {len(rem)}개를 다 끝내는 데 필요한 drain — 99 % {q(rem, .99)} · 99.9 % {q(rem, .999)} · 전부 {rem[-1]}')
 
 
+def stability(path, label='', binw=300, ref_from=2400, P=print):
+    """burn-in 안정화: 시작 step 구간별 결과 비율(재스폰한 에피소드만, 다 끝난 구간만 = 시작 ≤ 마지막 step − 4500).
+    기준 = 시작 ≥ ref_from 인 에피소드 전부. 차이 / 이항 SE 를 같이 적음(독립 가정, 하한)."""
+    rows = [r for r in load(path) if r[1] >= 0]
+    last = max(e for _, _, e, _ in load(path))
+    done_to = last - 4500
+    ref = [(s, e, o) for _, s, e, o in rows if ref_from <= s <= done_to]
+    if not ref:
+        P(f'\n#### {label}: 안정화 표 못 냄(다 끝난 시작 구간이 {ref_from} 뒤에 없음)')
+        return
+    rn, rr = rates(ref)
+    P(f'\n#### {label}: burn-in 안정화 — 시작 step {binw} 구간별 결과 비율 − 기준(시작 {ref_from}–{done_to}, n {rn}) (pt)\n')
+    P('- 기준: ' + ' · '.join(f'{k} {v:.2f} %' for k, v in rr.items()) + '. 괄호 = 차 ÷ 그 구간 이항 SE\n')
+    P('| 시작 구간 | n | goal | vColl | oColl | TO | 평균 길이 |\n|---|---|---|---|---|---|---|')
+    for b0 in range(0, done_to + 1, binw):
+        eps = [(s, e, o) for _, s, e, o in rows if b0 <= s < min(b0 + binw, done_to + 1)]
+        if not eps:
+            continue
+        n, r = rates(eps)
+        cells = []
+        for k in OUT.values():
+            p = rr[k] / 100
+            se = 100 * math.sqrt(max(p * (1 - p), 1e-12) / n)
+            cells.append(f'{r[k] - rr[k]:+.2f} ({(r[k] - rr[k]) / se:+.1f})')
+        P(f'| {b0}–{b0 + binw - 1} | {n} | ' + ' | '.join(cells) + f' | {sum(e - s + 1 for s, e, _ in eps) / n:.0f} |')
+
+
 if __name__ == '__main__':
     report(sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), sys.argv[4] if len(sys.argv) > 4 else '')
+    stability(sys.argv[1], sys.argv[4] if len(sys.argv) > 4 else '')

@@ -1,0 +1,134 @@
+{
+ "mode": "train",
+ "argv": [
+  "C:\\work\\DT_Vessel_v3\\Python\\vessel_gym_train.py",
+  "--arm",
+  "ON",
+  "--comm_on_at",
+  "0",
+  "--envs",
+  "128",
+  "--vessels",
+  "16",
+  "--rollout",
+  "32",
+  "--ring",
+  "1.0",
+  "--crossing",
+  "0",
+  "--max_partners",
+  "8",
+  "--seed",
+  "43",
+  "--steps",
+  "655360",
+  "--save",
+  "C:/work/DT_Vessel_v3/Python/_speed_tmp/spd_trunk_s43.pt",
+  "--csv",
+  "C:/work/DT_Vessel_v3/Python/_speed_tmp/spd_trunk_s43.csv"
+ ],
+ "torch": "2.6.0+cu124",
+ "device": "NVIDIA GeForce RTX 3060",
+ "plain": false,
+ "no_validate": false,
+ "steps_per_update": 256,
+ "minibatch": 512,
+ "n_epoch": 2,
+ "win": 128,
+ "decisions_per_update": 65536,
+ "W1_plain": {
+  "ms_per_step": 54.54321249999339
+ },
+ "W2_phases_ms_per_step": {
+  "forward_loss_zero_grad": 12.664621871408599,
+  "backward": 36.70962031901581,
+  "telemetry_blind_gradnorm": 3.7959812507324386,
+  "clip": 1.1002187502526795,
+  "optimizer": 0.5251656211839872,
+  "sum": 54.795607812593516
+ },
+ "W3_profile": {
+  "sync_sites_per_unit": {
+   "item @ vessel_gym_train.py:1438": 105.421875,
+   "__float__ @ vessel_gym_train.py:1408": 5.0,
+   "tolist @ networks.py:175": 3.0,
+   "__bool__ @ networks.py:912": 2.0,
+   "__bool__ @ networks.py:913": 1.0
+  },
+  "sync_cost_per_unit": {
+   "__float__ @ vessel_gym_train.py:1408": {
+    "calls": 5.0,
+    "blocked_ms": 14.882966406249967,
+    "gpu_idle_after_ms": 0.0
+   },
+   "item @ vessel_gym_train.py:1438": {
+    "calls": 105.421875,
+    "blocked_ms": 2.910357812499635,
+    "gpu_idle_after_ms": 0.0
+   },
+   "tolist @ networks.py:175": {
+    "calls": 3.0,
+    "blocked_ms": 0.33168593750006725,
+    "gpu_idle_after_ms": 0.0
+   },
+   "__bool__ @ networks.py:912": {
+    "calls": 2.0,
+    "blocked_ms": 0.1768570312498878,
+    "gpu_idle_after_ms": 0.0
+   },
+   "__bool__ @ networks.py:913": {
+    "calls": 1.0,
+    "blocked_ms": 0.0551570312499967,
+    "gpu_idle_after_ms": 0.0
+   }
+  },
+  "units": 128,
+  "wall_ms_per_unit": 128.85614765582432,
+  "gpu_busy_pct": null,
+  "gpu_ms_per_unit": null,
+  "host_sync_like_per_unit": {
+   "aten::_local_scalar_dense": 116.421875,
+   "aten::item": 116.421875
+  },
+  "ranges_per_unit": {
+   "backward": {
+    "calls": 1.0,
+    "cpu_ms": 37.386233593749886,
+    "gpu_ms": 63.030484375000036
+   },
+   "policy.evaluate_actions": {
+    "calls": 1.0,
+    "cpu_ms": 25.98486718749997,
+    "gpu_ms": 25.965132812499995
+   },
+   "Optimizer.step#Adam.step": {
+    "calls": 0.9921875,
+    "cpu_ms": 9.618860937499914,
+    "gpu_ms": 9.637585937499999
+   },
+   "mod.RadarEncoder": {
+    "calls": 4.5078125,
+    "cpu_ms": 8.369142187500088,
+    "gpu_ms": 14.795242187500007
+   },
+   "mod.MessageActor": {
+    "calls": 1.0,
+    "cpu_ms": 6.9458812500000064,
+    "gpu_ms": 12.506218749999997
+   },
+   "clip_grad_norm_": {
+    "calls": 5.0,
+    "cpu_ms": 5.091103906250059,
+    "gpu_ms": 5.139375000000002
+   },
+   "mod.Critic": {
+    "calls": 1.0,
+    "cpu_ms": 4.7946906250000465,
+    "gpu_ms": 4.838499999999996
+   }
+  }
+ },
+ "peak_mem_alloc_MB": 7812.60302734375,
+ "peak_mem_reserved_MB": 8958.0,
+ "total_wall_s": 237.71668810001574
+}
