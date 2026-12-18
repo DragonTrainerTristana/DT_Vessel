@@ -8,9 +8,11 @@
       W3 profiler  torch.profiler(CPU+CUDA)      → 구간별 CPU·GPU ms, 호스트 동기화 횟수, GPU 바쁨 비율
   --mode eval  : 평가 스크립트(eval_ckpt.py 또는 eval_scripted.py)를 이 프로세스에서 그대로 돌리며 env.step 호출 수로 평가 구간에 창 3개
       plain [burnin+skip, +win)        계측 없음 → step ms · dec/s · 창 시각(nvidia-smi 기록과 맞춤)
-      sect  [+win, +2win)              구간 경계마다 cuda 동기화 → env(하위 _substep·_radar·_reward·_build_obs·_respawn)·정책(comm_gather·ctr_actor)·
+      sync  [+win, +2win)              호스트 동기화 호출 위치별 횟수 · 그 호출에서 CPU 가 막힌 시간(동기화 말고는 계측 없음)
+      sect  [+2win, +3win)              구간 경계마다 cuda 동기화 → env(하위 _substep·_radar·_reward·_build_obs·_respawn)·정책(comm_gather·ctr_actor)·
                                        Woerner(observe·after_step)·나머지(지표 기록 등) ms, 호스트 동기화 호출 위치
-      ops   [+2win, +2win+ops_win)     TorchDispatchMode 로 aten 연산 수(뷰 제외, 출력이 GPU 텐서) = 커널 실행 수 근사, 구간별
+      ops   [+3win, +3win+ops_win)     TorchDispatchMode 로 aten 연산 수(뷰 제외, 출력이 GPU 텐서) = 커널 실행 수 근사, 구간별 · 구간별 가장 큰
+                                       출력 텐서(모양·MB) · 레이더 도달 거리(범위 + 선체 반대각 + 1 m) 안 타선 쌍 비율
       --noprof 면 plain 만, --exit 면 마지막 창 뒤 바로 종료(탐침). torch.profiler 는 이 Windows 기계에서 커널 시간을 못 받아(옛 CUDA 이벤트 방식) 평가에선 안 씀
 결과: <out>/summary.json · prof_<창>_cpu.txt · prof_<창>_gpu.txt
 """
@@ -65,7 +67,7 @@ def arg(name, default):
     return int(a[a.index(name) + 1]) if name in a else default
 
 
-SEC = {'on': False, 'ops': False, 'acc': {}, 'stack': []}    # eval sect·ops 창: 구간 동기화 시간 · 연산 수 귀속용 이름 스택
+SEC = {'on': False, 'ops': False, 'acc': {}, 'cnt': {}, 'stack': []}    # eval sect·ops 창: 구간 동기화 시간 · 연산 수 귀속용 이름 스택
 
 
 def labeled(fn, name):
@@ -85,6 +87,7 @@ def labeled(fn, name):
         finally:
             if SEC['on']:
                 sync(); SEC['acc'][name] = SEC['acc'].get(name, 0.0) + now() - t
+                SEC['cnt'][name] = SEC['cnt'].get(name, 0) + 1
             SEC['stack'].pop()
     return w
 
@@ -154,9 +157,16 @@ def _mk_sync(m):
 
     def w(self, *a, **k):
         s = _site()
-        SITES[(m, s)] = SITES.get((m, s), 0) + 1
-        with record_function(f'sync|{m} @ {s}'):     # profiler 에서 이 호출 뒤 GPU 가 쉬는 시간을 잼
+        t = now()
+        try:
+            if ST['label']:
+                with record_function(f'sync|{m} @ {s}'):     # profiler 에서 이 호출 뒤 GPU 가 쉬는 시간을 잼
+                    return orig(self, *a, **k)
             return orig(self, *a, **k)
+        finally:                                          # 호출 수 · 그 호출 안에서 CPU 가 막힌 시간(= GPU 가 앞 작업을 끝낼 때까지)
+            r = SITES.setdefault((m, s), [0, 0.0])
+            r[0] += 1
+            r[1] += now() - t
     return w
 
 
@@ -169,8 +179,9 @@ def sites_on():
 def sites_off(tag, n):
     for m in _SYNC_METHODS:
         setattr(torch.Tensor, m, _orig_m[m])
-    top = sorted(SITES.items(), key=lambda kv: -kv[1])[:25]
-    OUT.setdefault(tag, {})['sync_sites_per_unit'] = {f'{m} @ {s}': c / n for (m, s), c in top}
+    top = sorted(SITES.items(), key=lambda kv: -kv[1][0])[:25]
+    OUT.setdefault(tag, {})['sync_sites_per_unit'] = {f'{m} @ {s}': c / n for (m, s), (c, _) in top}
+    OUT[tag]['sync_blocked_ms_per_unit'] = {f'{m} @ {s}': 1e3 * b / n for (m, s), (_, b) in top}
 
 
 def prof_start():
@@ -367,19 +378,33 @@ else:
     s0 = BURN + A.skip
     WINS = [('eval_plain', s0, s0 + A.win)]
     if not A.noprof:
-        WINS += [('eval_sect', s0 + A.win, s0 + 2 * A.win), ('eval_ops', s0 + 2 * A.win, s0 + 2 * A.win + A.ops_win)]
-    OPS = {}
+        WINS += [('eval_sync', s0 + A.win, s0 + 2 * A.win), ('eval_sect', s0 + 2 * A.win, s0 + 3 * A.win),
+                 ('eval_ops', s0 + 3 * A.win, s0 + 3 * A.win + A.ops_win)]
+    OPS, BIG, REACH = {}, {}, []
 
     class _OpCount(TorchDispatchMode):
         def __torch_dispatch__(self, func, types, args=(), kwargs=None):
             out = func(*args, **(kwargs or {}))
             if not getattr(func, 'is_view', False):
+                k, hit = (SEC['stack'][-1] if SEC['stack'] else 'rest'), False
                 for t in tree_flatten(out)[0]:
                     if isinstance(t, torch.Tensor) and (t.is_cuda or not CUDA):
-                        k = SEC['stack'][-1] if SEC['stack'] else 'rest'
-                        OPS[k] = OPS.get(k, 0) + 1
-                        break
+                        hit = True
+                        nb = t.numel() * t.element_size()
+                        if nb > BIG.get(k, (0,))[0]:
+                            BIG[k] = (nb, list(t.shape), str(t.dtype).replace('torch.', ''), str(func))
+                if hit:
+                    OPS[k] = OPS.get(k, 0) + 1
             return out
+
+    def _reach(env):    # 레이더가 맞을 수 있는 타선 쌍 비율 — 이보다 먼 타선은 어떤 ray 의 t 도 RADAR_RANGE 이상(best 초기값)이라 결과에 영향 없음
+        SEC['stack'].append('probe')                # 이 측정 자체의 연산은 'probe' 로 따로 셈(합계에서 뺌)
+        with torch.no_grad():
+            r = float(vg.RADAR_RANGE) + math.hypot(vg.SHIP_HALF_LEN, vg.SHIP_HALF_BEAM) + 1.0
+            d = torch.cdist(env.pos.float(), env.pos.float())
+            off = ~torch.eye(env.N, dtype=torch.bool, device=d.device)
+            REACH.append(((d < r) & off).sum().item() / (env.E * env.N * (env.N - 1)))
+        SEC['stack'].pop()
     C = {'n': 0}
     _envstep = labeled(vg.VesselBatchEnv.step, 'env')
     TOP = ('env', 'comm_gather', 'ctr_actor', 'woerner.observe', 'woerner.after_step')
@@ -389,23 +414,37 @@ else:
         if CUDA:
             torch.cuda.reset_peak_memory_stats()
         C[tag] = (now(), datetime.datetime.now().strftime('%Y/%m/%d %H:%M:%S.%f')[:-3])
-        if tag == 'eval_sect':
-            SEC['acc'].clear(); sites_on(); SEC['on'] = True
+        if tag == 'eval_sync':
+            sites_on()
+        elif tag == 'eval_sect':
+            SEC['acc'].clear(); SEC['cnt'].clear(); SEC['on'] = True
         elif tag == 'eval_ops':
-            OPS.clear(); SEC['ops'] = True; C['mode'] = _OpCount(); C['mode'].__enter__()
+            OPS.clear(); BIG.clear(); REACH.clear(); SEC['ops'] = True; C['mode'] = _OpCount(); C['mode'].__enter__()
 
     def _stop(tag, env, w):
         sync(); wall = now() - C[tag][0]
         o = OUT.setdefault(tag, {})
-        if tag == 'eval_sect':
-            SEC['on'] = False; sites_off(tag, w)
+        if tag == 'eval_sync':
+            sites_off(tag, w)
+        elif tag == 'eval_sect':
+            SEC['on'] = False
             sec = {k: 1e3 * v / w for k, v in sorted(SEC['acc'].items(), key=lambda kv: -kv[1])}
             o['sections_ms'] = sec
+            o['section_calls_per_step'] = {k: v / w for k, v in SEC['cnt'].items()}
             o['rest_ms'] = 1e3 * wall / w - sum(sec.get(k, 0.0) for k in TOP)
         elif tag == 'eval_ops':
             C['mode'].__exit__(None, None, None); SEC['ops'] = False
+            OPS.pop('probe', None); BIG.pop('probe', None)
             o['ops_per_step'] = {k: v / w for k, v in sorted(OPS.items(), key=lambda kv: -kv[1])}
             o['ops_total_per_step'] = sum(OPS.values()) / w
+            o['largest_output'] = {k: {'MB': v[0] / 2**20, 'shape': v[1], 'dtype': v[2], 'op': v[3]} for k, v in BIG.items()}
+            o['radar_reach_pair_frac'] = sum(REACH) / len(REACH) if REACH else None
+            cb = getattr(vg.VesselBatchEnv, '_RADAR_CHUNK_BYTES', None)
+            if cb:
+                jc = max(1, cb // (env.E * env.N * vg.RADAR_RAYS * 4))
+                o['radar'] = {'chunk_bytes': cb, 'Jc': jc, 'ship_loop_iters': math.ceil(env.N / jc),
+                              'obstacles_K': int(env.obstacles.shape[0]), 'rays': vg.RADAR_RAYS, 'range_m': float(vg.RADAR_RANGE),
+                              'targets_per_ray': f'타선 {env.N - 1} + 장애물 {int(env.obstacles.shape[0])} + 벽 4'}
         o.update(step_ms=1e3 * wall / w, dec_per_s=w * env.E * env.N / wall, E=int(env.E), N=int(env.N), win=w,
                  t_start=C[tag][1], t_end=datetime.datetime.now().strftime('%Y/%m/%d %H:%M:%S.%f')[:-3])
         if CUDA:
@@ -424,6 +463,8 @@ else:
             if n == s1:
                 _start(tag)
         C['n'] = n + 1
+        if SEC['ops']:
+            _reach(self)
         return _envstep(self, *a, **k)
     vg.VesselBatchEnv.step = _stepw
     t0 = now()

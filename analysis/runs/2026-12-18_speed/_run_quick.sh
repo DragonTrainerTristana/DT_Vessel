@@ -5,8 +5,10 @@
 # Q1 A4 비트 차이 원인 나누기: 5 update × 6 (기본 다시 · 인자 검사만 끔 · 텔레메트리만 끔 · A4 tog 다시 · 텔레메트리 GPU 누적 · 누적+검사 끔)
 #    → 각각 A4 기본(_speed_tmp/a4_base.pt) 과 가중치·Adam·ValueNorm·CSV 비트 비교 + update 시간
 # Q2 평가 step 분해: env 64·256·1024·4096 × {곡선 = eval_ckpt 표본 행동, 주 평가 = eval_scripted 평균 행동}
-#    plain(계측 없음 step ms) · sect(구간 동기화: env 하위·정책·Woerner·나머지) · ops(aten 연산 수 ≈ 커널 실행 수) + nvidia-smi 0.1 s
-# Q3 파일럿 준비(판정에 안 씀): B = env 128·미니배치 8192×4 epoch, D = env 1024·rollout 16·미니배치 16384×4 epoch 를 5 update
+#    plain(계측 없음 step ms) · sync(동기화 위치별 횟수·막힌 시간) · sect(구간 동기화: 레이더·동역학·env 기타·정책·Woerner·지표 기록)
+#    · ops(aten 연산 수 ≈ 커널 실행 수, 구간별 가장 큰 텐서, 레이더 도달 거리 안 타선 쌍 비율) + nvidia-smi 0.1 s
+#    → 구간마다 step = a + b·E 맞춤(env 당 0.175 ms 를 누가 쓰는지)
+# Q3 파일럿 준비(판정에 안 씀): B = env 128·미니배치 8192×4 epoch, Be2 = 8192×2 epoch, D = env 1024·rollout 16·미니배치 16384×4 epoch 를 5 update
 #    → grad step ms·update 시간·최고 VRAM(D 가 12 GB 에 들어가는지)
 # 결과 = 이 폴더 out_quick/ → 끝에 out_quick/_report.md
 set -u
@@ -96,10 +98,10 @@ TA="--arm ON --comm_on_at 0 --vessels 16 --ring 1.0 --crossing 0 --max_partners 
 
 # ── Q3: 파일럿 준비 — 5 update, W1(계측 없음 grad step)·W2(단계별) 창, profiler 없음 ──
 ( train_env
-  for c in B:128:32:8192 D:1024:16:16384; do
-    IFS=: read -r t E T MB <<< "$c"
+  for c in B:128:32:8192:4 Be2:128:32:8192:2 D:1024:16:16384:4; do
+    IFS=: read -r t E T MB EP <<< "$c"
     mark "Q3_$t 시작"
-    VESSEL_TIMING=1 VESSEL_N_EPOCH=4 VESSEL_MINIBATCH_SIZE=$MB "$PY" -u "$WP" --mode train --noprof --win 64 --out "$O/Q3_$t" -- vessel_gym_train.py $TA \
+    VESSEL_TIMING=1 VESSEL_N_EPOCH=$EP VESSEL_MINIBATCH_SIZE=$MB "$PY" -u "$WP" --mode train --noprof --win 64 --out "$O/Q3_$t" -- vessel_gym_train.py $TA \
       --envs "$E" --rollout "$T" --steps $(( 5 * E * 16 * T )) --save "$TMPD/q3_$t.pt" --csv "$TMPD/q3_$t.csv" > "$O/Q3_$t.log" 2>&1
     mark "Q3_$t 끝 rc=$?"
   done )
