@@ -449,8 +449,13 @@ curve_all() {   # ★2026-10-07 고정 장면 체크포인트 곡선(스펙 2026
       case "$f" in *.step*M.pt) x=$(echo "$f" | sed -E 's/.*\.step([0-9.]+)M\.pt$/\1/') ;;
                    *) [ "$run" = trunk_d6 ] && x=$(awk "BEGIN{print $BRANCH_AT/1e6}") || x=$(awk "BEGIN{print $TOTAL/1e6}") ;; esac
       grep -q "epReward=" "$O/curve_${PRE}${run}_s${s}_${x}M.txt" 2>/dev/null && continue
-      # ★2026-11-03 갈래 끝 모델이 마지막 step 체크포인트와 바이트까지 같으면(16.06M = step16M, 24.05M = step24M) 같은 모델을 두 번 재지 않음(값 같음)
-      [ "$run" != trunk_d6 ] && [ "$f" = "$CK/${fp}${run}_s$s.pt" ] && cmp -s "$f" "$CK/${fp}${run}_s$s.step$(( TOTAL / 2000000 * 2 ))M.pt" && continue
+      # ★2026-11-03 갈래 끝 모델이 마지막 step 체크포인트와 같은 모델이면(16.06M = step16M, 24.05M = step24M) 두 번 재지 않음(값 같음)
+      # ★2026-12-18 cmp(바이트) → same_ckpt.py(내용): torch.save 가 파일 이름을 zip 안에 적어 바이트는 항상 달랐음 → 건너뛰기가 한 번도 안 걸렸음
+      #   (qr·qr2·qr3 × off·comm 6쌍 모두 출력 글자까지 같음 확인). 저자 승인 12-18. 비교 실패·불일치면 예전처럼 평가함
+      if [ "$run" != trunk_d6 ] && [ "$f" = "$CK/${fp}${run}_s$s.pt" ]; then
+        local last="$CK/${fp}${run}_s$s.step$(( TOTAL / 2000000 * 2 ))M.pt"
+        "$PY" "$HERE/same_ckpt.py" "$f" "$last" 2>/dev/null && { echo "  건너뜀 $(basename "$f") = $(basename "$last") (같은 모델, 곡선 점 ${x}M 안 잼)"; continue; }
+      fi
       launch 2500 "$O/curve_${PRE}${run}_s${s}_${x}M.txt" bash -c "$envset
         '$PY' -u eval/eval_ckpt.py --ckpt '$f' --arm ON --envs 256 --eval_decisions 3000 --burnin 2400 --drain 3000 --seed 999 $CURVE_X"
     done
