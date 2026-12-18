@@ -8,6 +8,12 @@
 - 평가 규모 자료(점당 에피소드·점 수·에이전트당 결정·신뢰구간·2배 폭 허용 시 시간) 추가
 - MoE tolist(`networks.py:175`) 몫 따로 · 인자 검사·GRAD_TELEMETRY 끄기 숫자 불변 확인(A4)
 
+## 12-18 추가 (저자 승인·요청)
+
+- 곡선 끝 모델 중복 점 제거 = `feat/fig1-latent` 1e2656c. 원인: 3aa51b9 건너뛰기가 `cmp`(바이트) 비교인데 torch.save 가 파일 이름을 zip 안에 적어 바이트가 항상 다름 → 한 번도 안 걸림. `same_ckpt.py`(내용 비교, 텐서 비트)로 바꿈. 불일치·읽기 실패면 예전처럼 평가. Mac 확인: 같은 모델 건너뜀 · 가중치 1e-7 차이·스냅샷 키 차이·파일 없음은 평가함
+- 요청 1(학습 로그 곡선) = `train_vs_curve.py` → `train_vs_curve.md`·`.png`(qr·qr2·qr3, Mac)
+- 요청 2(창 안 시작 + drain) = `eplog.py`(평가 코드 안 바꾸고 에피소드 기록) + `eplog_bias.py`(창 W·drain D 별 집계 흉내) + `_run_eplog.sh`(Windows, 약 1 h, `_run_speed.sh` 뒤). Mac 작은 실행에서 흉내 결과 = 평가 출력(에피소드 수·비율) 같음
+
 ## 파일
 
 | 파일 | 역할 |
