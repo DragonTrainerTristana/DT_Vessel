@@ -10,7 +10,7 @@
       burn-in 창 [skip, skip+win) · 평가 창 [burnin+skip, burnin+skip+win) — 결정 처리량 + profiler(--noprof 면 처리량만)
 결과: <out>/summary.json · prof_<창>_cpu.txt · prof_<창>_gpu.txt
 """
-import argparse, functools, importlib, json, math, os, sys, time
+import argparse, bisect, functools, importlib, json, math, os, sys, time
 
 ap = argparse.ArgumentParser()
 ap.add_argument('--mode', choices=['train', 'eval'], required=True)
@@ -18,6 +18,8 @@ ap.add_argument('--out', required=True)
 ap.add_argument('--win', type=int, default=128, help='train: 창당 미니배치 수 / eval: 창당 결정 수')
 ap.add_argument('--skip', type=int, default=50, help='eval: 각 창 앞에 건너뛸 결정 수')
 ap.add_argument('--noprof', action='store_true', help='eval: profiler 없이 처리량·VRAM 만, 마지막 창 뒤 바로 종료')
+ap.add_argument('--plain', action='store_true', help='train: 창 없이 그대로 돌림(A4 숫자 비교·속도)')
+ap.add_argument('--no_validate', action='store_true', help='torch.distributions 인자 검사 끔(C 후보 확인용)')
 ap.add_argument('cmd', nargs=argparse.REMAINDER, help='-- <script.py> <args...>')
 A = ap.parse_args()
 cmd = A.cmd[1:] if A.cmd[:1] == ['--'] else A.cmd
@@ -35,9 +37,11 @@ from torch.profiler import profile, ProfilerActivity, record_function
 
 CUDA = torch.cuda.is_available()
 now = time.perf_counter
+if A.no_validate:   # Normal(...) 생성 때 인자 검사(.all() → bool → GPU 동기화)를 끔. 값 계산은 그대로
+    torch.distributions.Distribution.set_default_validate_args(False)
 ST = {'label': False, 'phase': False}
 OUT = {'mode': A.mode, 'argv': sys.argv, 'torch': torch.__version__,
-       'device': torch.cuda.get_device_name(0) if CUDA else 'cpu'}
+       'device': torch.cuda.get_device_name(0) if CUDA else 'cpu', 'plain': A.plain, 'no_validate': A.no_validate}
 
 
 def sync():
@@ -117,9 +121,10 @@ def _mk_sync(m):
     orig = _orig_m[m]
 
     def w(self, *a, **k):
-        key = (m, _site())
-        SITES[key] = SITES.get(key, 0) + 1
-        return orig(self, *a, **k)
+        s = _site()
+        SITES[(m, s)] = SITES.get((m, s), 0) + 1
+        with record_function(f'sync|{m} @ {s}'):     # profiler 에서 이 호출 뒤 GPU 가 쉬는 시간을 잼
+            return orig(self, *a, **k)
     return w
 
 
@@ -196,6 +201,20 @@ def prof_finish(p, tag, wall_s, n):
             cur[1] = max(cur[1], t)
     if cur:
         busy += cur[1] - cur[0]
+    # 동기화 호출별 비용: 막힌 시간(blocked) + 끝난 뒤 다음 GPU 작업 시작까지 GPU 가 논 시간(gpu_idle_after, 50 ms 상한)
+    starts, sc = [s for s, _ in gpu_iv], {}
+    for e in ev:
+        if e.name.startswith('sync|'):
+            t_end = e.time_range.end
+            i = bisect.bisect_left(starts, t_end)
+            gap = (starts[i] - t_end) / 1e3 if i < len(starts) else 0.0
+            c = sc.setdefault(e.name[5:], [0, 0.0, 0.0])
+            c[0] += 1
+            c[1] += e.time_range.elapsed_us() / 1e3
+            c[2] += min(gap, 50.0)
+    OUT.setdefault(tag, {})['sync_cost_per_unit'] = {
+        k: {'calls': v[0] / n, 'blocked_ms': v[1] / n, 'gpu_idle_after_ms': v[2] / n}
+        for k, v in sorted(sc.items(), key=lambda kv: -(kv[1][1] + kv[1][2]))}
     OUT.setdefault(tag, {}).update({
         'units': n, 'wall_ms_per_unit': 1e3 * wall_s / n,
         'gpu_busy_pct': 100.0 * (busy / 1e6) / wall_s if gpu_iv else None,
@@ -213,6 +232,8 @@ if A.mode == 'train':
     spu = cfg.N_EPOCH * math.ceil(E * NV * T / cfg.MINIBATCH_SIZE)    # update 당 grad step 수
     W = max(1, min(A.win, spu - 1))
     W1, W2, W3 = spu + 1, 2 * spu + 1, 3 * spu + 1                    # 각 update 의 첫 step 뒤에서 시작
+    if A.plain:
+        W1 = W2 = W3 = 10 ** 15                                         # 창 없음
     OUT.update(steps_per_update=spu, minibatch=cfg.MINIBATCH_SIZE, n_epoch=cfg.N_EPOCH, win=W,
                decisions_per_update=E * NV * T)
     C = {'n': 0, 'ph': [], 'tb0': None, 'tb1': None, 'tc0': None}
