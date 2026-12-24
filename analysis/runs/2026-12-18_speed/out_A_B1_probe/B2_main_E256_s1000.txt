@@ -1,0 +1,18 @@
+[scripted] policy=learned mean_action=tanh(mean) learned network from --ckpt (unchanged), extra metric lines only | network from --ckpt IS used
+C:\Users\sengh\AppData\Local\Programs\Python\Python310\lib\site-packages\torch\_utils.py:99: UserWarning: expandable_segments not supported on this platform (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\c10/cuda/CUDAAllocatorConfig.h:28.)
+  untyped_storage = torch.UntypedStorage(self.size(), device=device)
+[eval] ckpt=qr_off_s43.pt ver=YUGIOH-2026-09-10 arm=ON msg_dim=6 attention=True pos_ground=True central_critic=True state_recon=0.05 radar=bottleneck/leaky msg_ln=True token_gain=8.0 agg=sum msg_gain=1.0 shared_enc=all moe=1/1.0/1 dyn=imo obst=none radar=56.0 sim=33keys comm_ext=1 fields=state groups=state+role latent=0.0 partner_range=56.0 aux=0.0 comm_range=300.0 max_partners=8 snapshot=yes
+[eval] [!] max_partners 요청 4 ≠ 학습 8 → 학습값으로 맞춤
+[eval] envs=256 vessels=16 ring=1.0 crossing=0 comm_range=300.0 reward_range=56.0 farfield=0.0 perpair=-0.15^3.0 seed=1000 dyn=imo obst=none
+  [qr_off_s43.pt] 59555 dec/s, ETA ~853s
+  [qr_off_s43.pt] burn-in 620/12400 결정 (5%) 경과 0.7분 ETA ~13.5분
+  [qr_off_s43.pt] burn-in 1240/12400 결정 (10%) 경과 1.4분 ETA ~12.9분
+  [qr_off_s43.pt] burn-in 1860/12400 결정 (15%) 경과 2.2분 ETA ~12.2분
+  [qr_off_s43.pt] 평가    2480/12400 결정 (20%) 경과 2.9분 ETA ~11.7분
+  [qr_off_s43.pt] 평가    3100/12400 결정 (25%) 경과 3.9분 ETA ~11.7분
+  [qr_off_s43.pt] 평가    3720/12400 결정 (30%) 경과 4.9분 ETA ~11.3분
+  [qr_off_s43.pt] 평가    4340/12400 결정 (35%) 경과 5.8분 ETA ~10.8분
+  [qr_off_s43.pt] 평가    4960/12400 결정 (40%) 경과 6.8분 ETA ~10.2분
+  [qr_off_s43.pt] 평가    5580/12400 결정 (45%) 경과 7.7분 ETA ~9.5분
+  [qr_off_s43.pt] 평가    6200/12400 결정 (50%) 경과 8.7분 ETA ~8.7분
+  [qr_off_s43.pt] 평가    6820/12400 결정 (55%) 경과 9.7분 ETA ~7.9분

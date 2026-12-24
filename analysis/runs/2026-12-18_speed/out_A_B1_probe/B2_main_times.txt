@@ -1,0 +1,2 @@
+E256_s999 envs=256 burnin=2400 dec=10000 seed=999 rc=0 wall_s=1102
+E1024_s999 envs=1024 burnin=600 dec=2500 seed=999 rc=0 wall_s=703
