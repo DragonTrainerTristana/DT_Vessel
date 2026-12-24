@@ -1,0 +1,14 @@
+[eval] ckpt=qr_off_s43.pt ver=YUGIOH-2026-09-10 arm=ON msg_dim=6 attention=True pos_ground=True central_critic=True state_recon=0.05 radar=bottleneck/leaky msg_ln=True token_gain=8.0 agg=sum msg_gain=1.0 shared_enc=all moe=1/1.0/1 dyn=imo obst=none radar=56.0 sim=33keys comm_ext=1 fields=state groups=state+role latent=0.0 partner_range=56.0 aux=0.0 comm_range=300.0 max_partners=8 snapshot=yes
+[eval] [!] max_partners 요청 4 ≠ 학습 8 → 학습값으로 맞춤
+[eval] [!] logstd_min 스냅샷 -3.0 적용(현재 env -2.3)
+[eval] envs=4096 vessels=16 ring=1.0 crossing=0 comm_range=300.0 reward_range=56.0 farfield=0.0 perpair=-0.15^3.0 seed=999 dyn=imo obst=none
+  [qr_off_s43.pt] burn-in 20/400 결정 (5%) 경과 0.3분 ETA ~4.8분
+  [qr_off_s43.pt] burn-in 40/400 결정 (10%) 경과 0.5분 ETA ~4.5분
+  [qr_off_s43.pt] burn-in 60/400 결정 (15%) 경과 0.7분 ETA ~4.2분
+  [qr_off_s43.pt] burn-in 80/400 결정 (20%) 경과 1.0분 ETA ~3.9분
+  [qr_off_s43.pt] burn-in 100/400 결정 (25%) 경과 1.2분 ETA ~3.7분
+[speed] eval_plain E=4096 754.8 ms/step 86822 dec/s
+  [qr_off_s43.pt] 평가    120/400 결정 (30%) 경과 1.5분 ETA ~3.4분
+[speed] eval_sync E=4096 758.4 ms/step 86412 dec/s
+[speed] eval_sect E=4096 759.3 ms/step 86315 dec/s
+[speed] eval_ops E=4096 771.5 ms/step 84942 dec/s

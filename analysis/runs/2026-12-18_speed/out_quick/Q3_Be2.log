@@ -1,0 +1,23 @@
+[version] YUGIOH-2026-09-10 - env 로 안 준 키는 config 기본값(YUGIOH)
+[sim] dyn_profile=imo obstacles=none formula=abs rudder_rate=3.0 r_full=28.36632 goal_reached=7.09
+[clip] VESSEL_CLIP_PER_MODULE=1 - msg_actor/ctr_actor/critic/나머지를 각각 0.5 로 자름 (기존은 전체 한 덩어리). 두 팔에 동일 적용할 것.
+[label-fix] intent/state-recon 라벨 정렬 수정본임 (INTENT_COEF=0.0 STATE_RECON_COEF=0.05). 2026-09-05 이전 run 과 직접 비교하지 말 것.
+[comm] ON at dec=0.000M (comm_on_at=0) - 이 rollout 부터 학습형 통신 + 텔레메트리
+[ppo] EVb(lam=0.95)=-0.000 EVb(lam=1)=-0.000 ret_std=4.8 T=32 dec=0.07M
+[grad] upd=0  norm  ctr=0.142  cri=0.105  msg=0.014  comm=0.0000  aux=0.000  total=0.191  | clip=1.0000  → ctr 실효 스텝 = ctr×clip = 0.1419
+[ppo] upd=0 approx_kl=0.00197 clipfrac=0.0076 entropy=-0.0055 logstd0_raw=[-2.004 -2.000 -2.000 -2.000 -2.000] lr=0.0003 dec=0.07M
+[ppo] EVb(lam=0.95)=-0.001 EVb(lam=1)=-0.001 ret_std=5.2 T=32 dec=0.13M
+[grad] upd=1  norm  ctr=0.145  cri=0.460  msg=0.081  comm=0.0000  aux=0.000  total=0.489  | clip=0.8862  → ctr 실효 스텝 = ctr×clip = 0.1281
+[ppo] upd=1 approx_kl=0.00141 clipfrac=0.0045 entropy=-0.0066 logstd0_raw=[-2.008 -2.000 -2.000 -2.000 -2.000] lr=0.0003 dec=0.13M
+[ppo] EVb(lam=0.95)=0.001 EVb(lam=1)=0.001 ret_std=4.6 T=32 dec=0.20M
+[speed] W1 {'ms_per_step': 6055.907313339412} | W2 {'forward_loss_zero_grad': 1066.1452000029385, 'backward': 5507.07997335121, 'telemetry_blind_gradnorm': 4.0012399821231766, 'clip': 1.1079400079324841, 'optimizer': 0.5123533230895797, 'sum': 6578.846706667295} | peak 22990.0 MB
+[grad] upd=2  norm  ctr=0.338  cri=0.590  msg=0.240  comm=0.0000  aux=0.000  total=0.661  | clip=0.7614  → ctr 실효 스텝 = ctr×clip = 0.2574
+[ppo] upd=2 approx_kl=0.00214 clipfrac=0.0093 entropy=-0.0123 logstd0_raw=[-2.012 -2.000 -2.000 -2.000 -2.000] lr=0.0003 dec=0.20M
+[ppo] EVb(lam=0.95)=0.002 EVb(lam=1)=0.001 ret_std=5.2 T=32 dec=0.26M
+[grad] upd=3  norm  ctr=0.294  cri=0.631  msg=0.245  comm=0.0000  aux=0.000  total=0.658  | clip=0.7582  → ctr 실효 스텝 = ctr×clip = 0.2226
+[ppo] upd=3 approx_kl=0.00197 clipfrac=0.0096 entropy=-0.0187 logstd0_raw=[-2.016 -2.000 -2.000 -2.000 -2.000] lr=0.0003 dec=0.26M
+[ppo] EVb(lam=0.95)=0.125 EVb(lam=1)=0.072 ret_std=6.1 T=32 dec=0.33M
+[grad] upd=4  norm  ctr=0.287  cri=0.227  msg=0.099  comm=0.0002  aux=0.000  total=0.368  | clip=0.9939  → ctr 실효 스텝 = ctr×clip = 0.2854
+[ppo] upd=4 approx_kl=0.00282 clipfrac=0.0141 entropy=-0.0301 logstd0_raw=[-2.019 -2.000 -2.001 -2.001 -2.000] lr=0.0003 dec=0.33M
+[ON] dec=0.33M | ep=71 len~4615 | goal=0.0% vColl=0.0% oColl=0.0% TO=100.0% | R=0.811 | 641 dec/s | roll=1.6s upd=100.7s | epRet=-23.727
+saved -> C:/work/DT_Vessel_v3/Python/_speed_tmp/q3_Be2.pt (0.33M decisions, 8.5min)

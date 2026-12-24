@@ -1,0 +1,37 @@
+a4_base vs base3: 다름 — 비교 787개, 다른 것 1개: optimizer_state_dict.state.0.exp_avg[다른 원소 6/480, 최대 |차| 1.14e-13, 최대 상대 8.64e-07]
+  csv 같음
+  csv_aux 같음
+  csv_ep 같음
+  [grad]·[ppo] 줄 A4 기본과 같음
+  roll=1.4s upd=14.6s
+a4_base vs val0: 비트 같음 — 비교 787개, 다른 것 0개
+  csv 같음
+  csv_aux 같음
+  csv_ep 같음
+  [grad]·[ppo] 줄 A4 기본과 같음
+  roll=1.4s upd=14.5s
+a4_base vs tel0: 비트 같음 — 비교 787개, 다른 것 0개
+  csv 같음
+  csv_aux 같음
+  csv_ep 같음
+  [grad]·[ppo] 줄 다름(텔레메트리 끈 팔은 줄 없음)
+  roll=1.4s upd=13.4s
+a4_base vs tog2: 다름 — 비교 787개, 다른 것 1개: optimizer_state_dict.state.0.exp_avg[다른 원소 7/480, 최대 |차| 1.71e-13, 최대 상대 8.64e-07]
+  csv 같음
+  csv_aux 같음
+  csv_ep 같음
+  [grad]·[ppo] 줄 다름(텔레메트리 끈 팔은 줄 없음)
+  roll=1.5s upd=13.4s
+a4_base vs defer: 다름 — 비교 787개, 다른 것 1개: optimizer_state_dict.state.0.exp_avg[다른 원소 1/480, 최대 |차| 1.71e-13, 최대 상대 3.57e-07]
+  csv 같음
+  csv_aux 같음
+  csv_ep 같음
+  [grad]·[ppo] 줄 A4 기본과 같음
+  roll=1.4s upd=13.9s
+a4_base vs both: 다름 — 비교 787개, 다른 것 1개: optimizer_state_dict.state.0.exp_avg[다른 원소 1/480, 최대 |차| 1.71e-13, 최대 상대 3.57e-07]
+  csv 같음
+  csv_aux 같음
+  csv_ep 같음
+  [grad]·[ppo] 줄 A4 기본과 같음
+  roll=1.4s upd=13.8s
+a4_tog vs tog2(A4 tog 다시): 다름 — 비교 787개, 다른 것 1개: optimizer_state_dict.state.0.exp_avg[다른 원소 1/480, 최대 |차| 1.71e-13, 최대 상대 3.57e-07]

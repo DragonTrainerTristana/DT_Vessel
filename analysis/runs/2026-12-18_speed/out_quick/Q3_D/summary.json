@@ -1,0 +1,53 @@
+{
+ "mode": "train",
+ "argv": [
+  "C:\\work\\DT_Vessel_v3\\Python\\vessel_gym_train.py",
+  "--arm",
+  "ON",
+  "--comm_on_at",
+  "0",
+  "--vessels",
+  "16",
+  "--ring",
+  "1.0",
+  "--crossing",
+  "0",
+  "--max_partners",
+  "8",
+  "--seed",
+  "43",
+  "--envs",
+  "1024",
+  "--rollout",
+  "16",
+  "--steps",
+  "1310720",
+  "--save",
+  "C:/work/DT_Vessel_v3/Python/_speed_tmp/q3_D.pt",
+  "--csv",
+  "C:/work/DT_Vessel_v3/Python/_speed_tmp/q3_D.csv"
+ ],
+ "torch": "2.6.0+cu124",
+ "device": "NVIDIA GeForce RTX 3060",
+ "plain": false,
+ "no_validate": false,
+ "steps_per_update": 64,
+ "minibatch": 16384,
+ "n_epoch": 4,
+ "win": 63,
+ "decisions_per_update": 262144,
+ "W1_plain": {
+  "ms_per_step": 24765.7858603172
+ },
+ "W2_phases_ms_per_step": {
+  "forward_loss_zero_grad": 5330.622279375333,
+  "backward": 19584.388857136393,
+  "telemetry_blind_gradnorm": 4.0674222234104365,
+  "clip": 1.1453507911591303,
+  "optimizer": 0.5184365048383673,
+  "sum": 24920.742346031133
+ },
+ "peak_mem_alloc_MB": 31861.255859375,
+ "peak_mem_reserved_MB": 62076.0,
+ "total_wall_s": 7997.024954600027
+}

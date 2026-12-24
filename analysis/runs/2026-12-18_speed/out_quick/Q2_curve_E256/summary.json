@@ -1,0 +1,208 @@
+{
+ "mode": "eval",
+ "argv": [
+  "C:\\work\\DT_Vessel_v3\\Python\\eval\\eval_ckpt.py",
+  "--ckpt",
+  "C:/Users/sengh/VESSEL_checkpoints/comm_intent/qr_off_s43.pt",
+  "--arm",
+  "ON",
+  "--envs",
+  "256",
+  "--eval_decisions",
+  "300",
+  "--burnin",
+  "100",
+  "--drain",
+  "0",
+  "--seed",
+  "999"
+ ],
+ "torch": "2.6.0+cu124",
+ "device": "NVIDIA GeForce RTX 3060",
+ "plain": false,
+ "no_validate": false,
+ "eval_plain": {
+  "step_ms": 75.74566499970388,
+  "dec_per_s": 54075.70189021395,
+  "E": 256,
+  "N": 16,
+  "win": 40,
+  "t_start": "2026/12/18 18:33:12.923",
+  "t_end": "2026/12/18 18:33:15.953",
+  "peak_mem_reserved_MB": 834.0
+ },
+ "eval_sync": {
+  "sync_sites_per_unit": {
+   "tolist @ networks.py:175": 2.0,
+   "__bool__ @ networks.py:879": 2.0,
+   "tolist @ vessel_gym.py:1911": 1.0,
+   "tolist @ eval_ckpt.py:792": 1.0,
+   "__bool__ @ networks.py:884": 1.0,
+   "tolist @ eval_ckpt.py:701": 1.0
+  },
+  "sync_blocked_ms_per_unit": {
+   "tolist @ networks.py:175": 0.038925002445466816,
+   "__bool__ @ networks.py:879": 5.732190003618598,
+   "tolist @ vessel_gym.py:1911": 1.5415924950502813,
+   "tolist @ eval_ckpt.py:792": 0.044265014003030956,
+   "__bool__ @ networks.py:884": 0.013395011774264276,
+   "tolist @ eval_ckpt.py:701": 0.029959995299577713
+  },
+  "step_ms": 77.17134749982506,
+  "dec_per_s": 53076.694041260394,
+  "E": 256,
+  "N": 16,
+  "win": 40,
+  "t_start": "2026/12/18 18:33:15.954",
+  "t_end": "2026/12/18 18:33:19.040",
+  "peak_mem_reserved_MB": 834.0
+ },
+ "eval_sect": {
+  "sections_ms": {
+   "env": 43.888345011509955,
+   "env._radar": 25.99839248287026,
+   "comm_gather": 13.29877499374561,
+   "ctr_actor": 9.11397498275619,
+   "env._substep": 3.2020349841332063,
+   "env._reward": 2.465742500498891,
+   "env._respawn": 0.448704999871552,
+   "env._build_obs": 0.3955174965085462
+  },
+  "section_calls_per_step": {
+   "env._substep": 10.0,
+   "env._radar": 1.525,
+   "env._reward": 1.0,
+   "env._build_obs": 1.0,
+   "env": 1.0,
+   "comm_gather": 1.0,
+   "ctr_actor": 1.0,
+   "env._respawn": 0.525
+  },
+  "rest_ms": 11.741882510250434,
+  "step_ms": 78.04297749826219,
+  "dec_per_s": 52483.902220301716,
+  "E": 256,
+  "N": 16,
+  "win": 40,
+  "t_start": "2026/12/18 18:33:19.041",
+  "t_end": "2026/12/18 18:33:22.163",
+  "peak_mem_reserved_MB": 834.0
+ },
+ "eval_ops": {
+  "ops_per_step": {
+   "env": 982.0,
+   "rest": 956.0,
+   "env._radar": 462.0,
+   "comm_gather": 425.0,
+   "env._substep": 320.0,
+   "env._reward": 209.0,
+   "ctr_actor": 188.0,
+   "env._build_obs": 31.0
+  },
+  "ops_total_per_step": 3573.0,
+  "largest_output": {
+   "env": {
+    "MB": 0.5,
+    "shape": [
+     256,
+     16,
+     16,
+     2
+    ],
+    "dtype": "float32",
+    "op": "aten.sub.Tensor"
+   },
+   "env._substep": {
+    "MB": 0.03125,
+    "shape": [
+     256,
+     16,
+     2
+    ],
+    "dtype": "float32",
+    "op": "aten.stack.default"
+   },
+   "env._radar": {
+    "MB": 11.25,
+    "shape": [
+     256,
+     16,
+     2,
+     360
+    ],
+    "dtype": "float32",
+    "op": "aten.mul.Tensor"
+   },
+   "env._reward": {
+    "MB": 2.109375,
+    "shape": [
+     256,
+     16,
+     135
+    ],
+    "dtype": "float32",
+    "op": "aten.add.Tensor"
+   },
+   "env._build_obs": {
+    "MB": 5.765625,
+    "shape": [
+     256,
+     16,
+     369
+    ],
+    "dtype": "float32",
+    "op": "aten.cat.default"
+   },
+   "rest": {
+    "MB": 16.875,
+    "shape": [
+     256,
+     16,
+     3,
+     360
+    ],
+    "dtype": "float32",
+    "op": "aten.roll.default"
+   },
+   "comm_gather": {
+    "MB": 135.0,
+    "shape": [
+     256,
+     16,
+     8,
+     1080
+    ],
+    "dtype": "float32",
+    "op": "aten.index.Tensor"
+   },
+   "ctr_actor": {
+    "MB": 78.9501953125,
+    "shape": [
+     3515,
+     32,
+     184
+    ],
+    "dtype": "float32",
+    "op": "aten.new_empty.default"
+   }
+  },
+  "radar_reach_pair_frac": 0.029980468750000003,
+  "radar": {
+   "chunk_bytes": 12582912,
+   "Jc": 2,
+   "ship_loop_iters": 8,
+   "obstacles_K": 0,
+   "rays": 360,
+   "range_m": 56.0,
+   "targets_per_ray": "타선 15 + 장애물 0 + 벽 4"
+  },
+  "step_ms": 90.21975001087412,
+  "dec_per_s": 45400.2588070385,
+  "E": 256,
+  "N": 16,
+  "win": 2,
+  "t_start": "2026/12/18 18:33:22.164",
+  "t_end": "2026/12/18 18:33:22.345",
+  "peak_mem_reserved_MB": 834.0
+ }
+}

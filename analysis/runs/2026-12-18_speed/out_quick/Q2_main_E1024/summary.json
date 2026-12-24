@@ -1,0 +1,264 @@
+{
+ "mode": "eval",
+ "argv": [
+  "C:\\work\\DT_Vessel_v3\\Python\\runs_fig1\\2026-10-01_scripted\\eval_scripted.py",
+  "--py_root",
+  "C:/work/DT_Vessel_v3/Python",
+  "--policy",
+  "learned",
+  "--mean_action",
+  "--",
+  "--ckpt",
+  "C:/Users/sengh/VESSEL_checkpoints/comm_intent/qr_off_s43.pt",
+  "--arm",
+  "ON",
+  "--envs",
+  "1024",
+  "--eval_decisions",
+  "300",
+  "--burnin",
+  "100",
+  "--drain",
+  "0",
+  "--seed",
+  "999"
+ ],
+ "torch": "2.6.0+cu124",
+ "device": "NVIDIA GeForce RTX 3060",
+ "plain": false,
+ "no_validate": false,
+ "eval_plain": {
+  "step_ms": 219.94581000180915,
+  "dec_per_s": 74491.07577846214,
+  "E": 1024,
+  "N": 16,
+  "win": 20,
+  "t_start": "2026/12/18 18:34:45.239",
+  "t_end": "2026/12/18 18:34:49.639",
+  "peak_mem_reserved_MB": 2934.0
+ },
+ "eval_sync": {
+  "sync_sites_per_unit": {
+   "__float__ @ colregs_woerner.py:259": 16.5,
+   "__float__ @ colregs_woerner.py:249": 2.2,
+   "__bool__ @ colregs_woerner.py:213": 2.0,
+   "__float__ @ eval_scripted.py:167": 2.0,
+   "__float__ @ eval_scripted.py:168": 2.0,
+   "__float__ @ eval_scripted.py:169": 2.0,
+   "__float__ @ eval_scripted.py:170": 2.0,
+   "tolist @ networks.py:175": 2.0,
+   "__bool__ @ networks.py:879": 2.0,
+   "tolist @ vessel_gym.py:1911": 1.0,
+   "tolist @ eval_ckpt.py:792": 1.0,
+   "__bool__ @ networks.py:884": 1.0,
+   "tolist @ eval_ckpt.py:701": 1.0
+  },
+  "sync_blocked_ms_per_unit": {
+   "__float__ @ colregs_woerner.py:259": 0.24205496883951128,
+   "__float__ @ colregs_woerner.py:249": 0.06354499491862953,
+   "__bool__ @ colregs_woerner.py:213": 0.11609999346546829,
+   "__float__ @ eval_scripted.py:167": 0.037550023989751935,
+   "__float__ @ eval_scripted.py:168": 0.031180010410025716,
+   "__float__ @ eval_scripted.py:169": 0.035325041972100735,
+   "__float__ @ eval_scripted.py:170": 0.03175499150529504,
+   "tolist @ networks.py:175": 0.06734000635333359,
+   "__bool__ @ networks.py:879": 27.316044992767274,
+   "tolist @ vessel_gym.py:1911": 4.311844985932112,
+   "tolist @ eval_ckpt.py:792": 0.3648350015282631,
+   "__bool__ @ networks.py:884": 0.02094500232487917,
+   "tolist @ eval_ckpt.py:701": 0.2510649967007339
+  },
+  "step_ms": 223.1724849960301,
+  "dec_per_s": 73414.06804826969,
+  "E": 1024,
+  "N": 16,
+  "win": 20,
+  "t_start": "2026/12/18 18:34:49.640",
+  "t_end": "2026/12/18 18:34:54.103",
+  "peak_mem_reserved_MB": 2934.0
+ },
+ "eval_sect": {
+  "sections_ms": {
+   "env": 127.77957502985373,
+   "env._radar": 104.60202001850121,
+   "comm_gather": 40.60676501248963,
+   "ctr_actor": 31.34903499740176,
+   "env._substep": 3.396720066666603,
+   "env._reward": 3.161685005761683,
+   "woerner.observe": 3.1189900066237897,
+   "woerner.after_step": 3.0024100036825985,
+   "env._respawn": 1.1983899923507124,
+   "env._build_obs": 0.6910199881531298
+  },
+  "section_calls_per_step": {
+   "env._substep": 10.0,
+   "env._radar": 2.0,
+   "env._reward": 1.0,
+   "env._respawn": 1.0,
+   "env._build_obs": 1.0,
+   "env": 1.0,
+   "woerner.after_step": 1.0,
+   "comm_gather": 1.0,
+   "ctr_actor": 1.0,
+   "woerner.observe": 1.0
+  },
+  "rest_ms": 16.412149945972487,
+  "step_ms": 222.268924996024,
+  "dec_per_s": 73712.50839627303,
+  "E": 1024,
+  "N": 16,
+  "win": 20,
+  "t_start": "2026/12/18 18:34:54.103",
+  "t_end": "2026/12/18 18:34:58.549",
+  "peak_mem_reserved_MB": 2934.0
+ },
+ "eval_ops": {
+  "ops_per_step": {
+   "env": 1174.0,
+   "rest": 992.0,
+   "env._radar": 976.0,
+   "comm_gather": 425.0,
+   "env._substep": 320.0,
+   "woerner.after_step": 232.0,
+   "woerner.observe": 210.0,
+   "env._reward": 209.0,
+   "ctr_actor": 188.0,
+   "env._respawn": 88.0,
+   "env._build_obs": 31.0
+  },
+  "ops_total_per_step": 4845.0,
+  "largest_output": {
+   "env": {
+    "MB": 22.5,
+    "shape": [
+     1024,
+     16,
+     360
+    ],
+    "dtype": "float32",
+    "op": "aten.index_copy.default"
+   },
+   "env._substep": {
+    "MB": 0.125,
+    "shape": [
+     1024,
+     16,
+     2
+    ],
+    "dtype": "float32",
+    "op": "aten.stack.default"
+   },
+   "env._radar": {
+    "MB": 22.5,
+    "shape": [
+     1024,
+     16,
+     360
+    ],
+    "dtype": "float32",
+    "op": "aten.mul.Tensor"
+   },
+   "env._reward": {
+    "MB": 8.4375,
+    "shape": [
+     1024,
+     16,
+     135
+    ],
+    "dtype": "float32",
+    "op": "aten.add.Tensor"
+   },
+   "env._respawn": {
+    "MB": 1.0,
+    "shape": [
+     1024,
+     16,
+     16
+    ],
+    "dtype": "float32",
+    "op": "aten.rand.generator"
+   },
+   "env._build_obs": {
+    "MB": 23.0625,
+    "shape": [
+     1024,
+     16,
+     369
+    ],
+    "dtype": "float32",
+    "op": "aten.cat.default"
+   },
+   "woerner.after_step": {
+    "MB": 1.0,
+    "shape": [
+     1024,
+     16,
+     16
+    ],
+    "dtype": "float32",
+    "op": "aten.neg.default"
+   },
+   "rest": {
+    "MB": 67.5,
+    "shape": [
+     1024,
+     16,
+     3,
+     360
+    ],
+    "dtype": "float32",
+    "op": "aten.roll.default"
+   },
+   "comm_gather": {
+    "MB": 540.0,
+    "shape": [
+     1024,
+     16,
+     8,
+     1080
+    ],
+    "dtype": "float32",
+    "op": "aten.index.Tensor"
+   },
+   "ctr_actor": {
+    "MB": 330.9619140625,
+    "shape": [
+     14735,
+     32,
+     184
+    ],
+    "dtype": "float32",
+    "op": "aten.new_empty.default"
+   },
+   "woerner.observe": {
+    "MB": 2.0,
+    "shape": [
+     1024,
+     16,
+     16,
+     2
+    ],
+    "dtype": "float32",
+    "op": "aten.sub.Tensor"
+   }
+  },
+  "radar_reach_pair_frac": 0.016646321614583334,
+  "radar": {
+   "chunk_bytes": 12582912,
+   "Jc": 1,
+   "ship_loop_iters": 16,
+   "obstacles_K": 0,
+   "rays": 360,
+   "range_m": 56.0,
+   "targets_per_ray": "타선 15 + 장애물 0 + 벽 4"
+  },
+  "step_ms": 249.55425004009157,
+  "dec_per_s": 65653.05939437162,
+  "E": 1024,
+  "N": 16,
+  "win": 2,
+  "t_start": "2026/12/18 18:34:58.550",
+  "t_end": "2026/12/18 18:34:59.049",
+  "peak_mem_reserved_MB": 2934.0
+ }
+}
