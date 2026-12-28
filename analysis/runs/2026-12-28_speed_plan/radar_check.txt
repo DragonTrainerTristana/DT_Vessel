@@ -1,0 +1,5 @@
+# Mac CPU, torch 2.6.0, code = feat/fig1-latent 3d123a8 (scratch copy), env = env.txt (qr_ trunk env)
+$ python test_radar_pf.py 32
+radar compared 400 steps (E=32): differing steps 0; ray hits (value<0.5) 2013619; time orig 40.54s vs prefilter 8.55s
+$ python test_radar_pf_pairs.py
+steps 300 diff 0 near pairs total 10534 avg per step 35.11333333333334

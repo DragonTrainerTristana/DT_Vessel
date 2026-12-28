@@ -1,0 +1,11 @@
+model_state_dict: common 323 same 323 diff 0 only_out_base1 0 only_out_skipradar1 0
+optimizer_state_dict: common 301 same 301 diff 0 only_out_base1 18 only_out_skipradar1 0
+   only a state.10.exp_avg torch.Size([128, 41])
+   only a state.10.exp_avg_sq torch.Size([128, 41])
+   only a state.10.step torch.Size([])
+   only a state.11.exp_avg torch.Size([128])
+value_norm: common 6 same 6 diff 0 only_out_base1 0 only_out_skipradar1 0
+steps: common 1 same 1 diff 0 only_out_base1 0 only_out_skipradar1 0
+csv m.csv same
+csv m_aux.csv same
+csv m_ep.csv same
