@@ -1,7 +1,7 @@
 # DT_Vessel Unity 프로젝트 (브랜치 `unity`)
 
 - Unity 프로젝트 전체(장면·배·설정·코드)가 들어 있는 브랜치임
-- 코드는 `feat/fig1-latent` 와 같은 것이 `Assets/Scripts/` 에 들어 있음. 다른 점은 아래 '뺀 코드' 뿐임
+- 코드(`Assets/Scripts/`)는 `feat/fig1-latent` 와 똑같음
 
 ## 여는 법
 
@@ -41,7 +41,7 @@ VESSEL_UNITY_SRC="$PWD" bash Assets/Scripts/Python/fidelity/build_unity.sh
 
 ## 뺀 코드
 
-실측이 아닌 값이 섞였거나 확인이 안 된 옛 코드는 이 브랜치에 없음. 원본은 브랜치 `feat/fig1-latent` 에 남아 있음. 이 코드로 만든 옛 그림은 근거로 쓸 수 없음.
+실측이 아닌 값이 섞였거나 확인이 안 된 옛 코드는 2026-12-31 에 이 브랜치와 `feat/fig1-latent` 에서 뺌. 원본은 git 기록에만 있음(커밋 `afb7ff1`). 이 코드로 만든 옛 그림은 근거로 쓸 수 없음.
 
 | 뺀 것 (`Assets/Scripts/` 아래) | 이유 |
 |---|---|

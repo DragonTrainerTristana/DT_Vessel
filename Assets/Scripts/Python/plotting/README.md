@@ -1,9 +1,9 @@
 # 그림 생성 스크립트
 
 - 학습 로그와 평가 결과를 읽어서 그림만 그림. 값을 만들거나 고치지 않음
-- 이 브랜치(`unity`)에는 8월 논문 그림 코드 12개(`regenerate_all.py` · `make_ablation_rewards.py` · `build_final.py` 등)가 없음
+- 8월 논문 그림 코드 12개(`regenerate_all.py` · `make_ablation_rewards.py` · `build_final.py` 등)는 2026-12-31 에 뺌
   - 이유: 곡선을 15M 에서 잘랐는데, 16M 까지 그리면 Fig1 · Fig5 에서 두 조건의 순서가 뒤바뀜(`STATUS.md` 1-5)
-  - 원본은 브랜치 `feat/fig1-latent` 에 있음. `RUNS.md` · `STATUS.md` 는 그 그림들의 기록임
+  - 원본은 git 기록에만 있음(커밋 `afb7ff1`). `RUNS.md` · `STATUS.md` 는 그 그림들의 기록임
 
 ## 학습곡선 — trunk/분기 배치 (2026-09-30, 스펙 `2026-09-30-reward-v3-decode-sweep-design.md` §7 '목표 2(그림)')
 
