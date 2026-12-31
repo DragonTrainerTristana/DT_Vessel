@@ -1,0 +1,33 @@
+== ship=comm broken=- decisions=1500 x 32 ships, 44 s
+   ended runs: arrive/ship collision/wall/timeout = [13, 16, 0, 7] | ship-decisions in an encounter 5196 | partner slots seen 351859
+   state rebuilt, worst error: position 0.00e+00 m, goal 3.51e-04 m, speed 5.96e-08 m/s
+   radar           worst difference 0.00e+00 | off by more than 0.01: 0 of 51840000
+   goal            worst difference 0.00e+00 | off by more than 0.01: 0 of 96000
+   own             worst difference 0.00e+00 | off by more than 0.01: 0 of 192000
+   sit             worst difference 0.00e+00 | off by more than 0.01: 0 of 48000
+   partner_mask    worst difference 0.00e+00 | off by more than 0.01: 0 of 384000
+   partner_fields  worst difference 1.56e-03 | off by more than 0.01: 0 of 8832000
+   action          worst difference 7.45e-09 | off by more than 0.01: 0 of 96000
+   COLREGs judge: judged pairs direct/link [198, 198] failed [91, 91]
+== ship=off broken=- decisions=1500 x 32 ships, 32 s
+   ended runs: arrive/ship collision/wall/timeout = [11, 20, 0, 7] | ship-decisions in an encounter 4998 | partner slots seen 16436
+   state rebuilt, worst error: position 0.00e+00 m, goal 3.51e-04 m, speed 5.96e-08 m/s
+   radar           worst difference 0.00e+00 | off by more than 0.01: 0 of 51840000
+   goal            worst difference 0.00e+00 | off by more than 0.01: 0 of 96000
+   own             worst difference 0.00e+00 | off by more than 0.01: 0 of 192000
+   sit             worst difference 0.00e+00 | off by more than 0.01: 0 of 48000
+   partner_mask    worst difference 0.00e+00 | off by more than 0.01: 0 of 384000
+   partner_fields  worst difference 1.61e-06 | off by more than 0.01: 0 of 8832000
+   action          worst difference 3.73e-09 | off by more than 0.01: 0 of 96000
+   COLREGs judge: judged pairs direct/link [205, 205] failed [94, 94]
+== ship=comm broken=topspeed decisions=200 x 32 ships, 6 s
+   ended runs: arrive/ship collision/wall/timeout = [0, 0, 0, 2] | ship-decisions in an encounter 142 | partner slots seen 35080
+   state rebuilt, worst error: position 0.00e+00 m, goal 3.51e-04 m, speed 5.56e-01 m/s
+   radar           worst difference 0.00e+00 | off by more than 0.01: 0 of 6912000
+   goal            worst difference 0.00e+00 | off by more than 0.01: 0 of 12800
+   own             worst difference 0.00e+00 | off by more than 0.01: 0 of 25600
+   sit             worst difference 0.00e+00 | off by more than 0.01: 0 of 6400
+   partner_mask    worst difference 0.00e+00 | off by more than 0.01: 0 of 51200
+   partner_fields  worst difference 2.00e+00 | off by more than 0.01: 146578 of 1177600
+   action          worst difference 2.86e-06 | off by more than 0.01: 0 of 12800
+   COLREGs judge: judged pairs direct/link [9, 17] failed [5, 5]
