@@ -36,6 +36,7 @@ VESSEL_UNITY_SRC="$PWD" bash Assets/Scripts/Python/fidelity/build_unity.sh
    - 받는 곳: https://assetstore.unity.com/packages/3d/vehicles/free-low-poly-vehicle-265813 (지금 이름 Free Stylized Vehicle)
    - 원래 프로젝트가 있으면 `Assets/Prefabs/Free Low Poly Vehicle` 폴더를 같은 자리에 복사해도 됨
    - 실제로 쓰는 것은 `Models/Warship_1.fbx`(배) · `Models/Ballon_1.fbx`(목표점) 둘
+   - 이 자료 없이 Unity 창에서 이미 빌드했으면, 자료를 넣고 `Library/PlayerDataCache` 폴더를 지운 뒤 다시 빌드. 안 지우면 Unity 가 저장해 둔 '배 없는 결과'를 또 씀
 2. 학습된 모델(`.onnx`), 분석 그림, Unity 가 다시 만드는 파일(`Library` 등)
 
 ## 코드 갱신
