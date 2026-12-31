@@ -2,24 +2,12 @@ using UnityEngine;
 using System.Collections.Generic;
 
 /// <summary>
-/// 자율 항해 선박 컨트롤러
-/// Radar 모드: 레이더 감지 시 급격하게 피함 (큰 rudder)
-/// Communication 모드: 미리 감지해서 여유롭게 피함 (작은 rudder)
+/// 자율 항해 선박 컨트롤러 (규칙 배). 레이더 거리에서 감지해 우현으로 피함
 /// </summary>
 public class VesselAutoPilot : MonoBehaviour
 {
-    public enum NavigationMode
-    {
-        Radar,          // 레이더 거리에서 반응, 급격하게 피함
-        Communication   // 통신 거리에서 미리 반응, 여유롭게 피함
-    }
-
-    [Header("Navigation Mode")]
-    public NavigationMode mode = NavigationMode.Radar;
-
     [Header("Detection Range")]
-    public float radarRange = 4f;           // Radar 모드 감지 거리 (1/10 스케일, 원본 40m)
-    public float communicationRange = 10f;  // Communication 모드 감지 거리 (1/10 스케일, 원본 100m)
+    public float radarRange = 4f;           // 감지 거리 (1/10 스케일, 원본 40m)
 
     [Header("Goal Settings")]
     public Vector3 goalPosition;
@@ -50,7 +38,6 @@ public class VesselAutoPilot : MonoBehaviour
     {
         // Prefab Inspector 값 무시하고 GlobalScale로 강제 덮어쓰기
         radarRange = GlobalScale.AUTOPILOT_RADAR;
-        communicationRange = GlobalScale.AUTOPILOT_COMM;
         goalReachedDistance = GlobalScale.AUTOPILOT_GOAL;
         waypointReachedDistance = GlobalScale.WAYPOINT_REACHED;
     }
@@ -207,8 +194,6 @@ public class VesselAutoPilot : MonoBehaviour
 
     private (float rudder, float speed, bool needsAvoidance) CalculateAvoidance()
     {
-        float detectionRange = (mode == NavigationMode.Radar) ? radarRange : communicationRange;
-
         float maxRudder = 0f;
         float minSpeed = baseSpeed;
         bool needsAvoidance = false;
@@ -222,7 +207,7 @@ public class VesselAutoPilot : MonoBehaviour
             float distance = toOther.magnitude;
 
             // 감지 범위 체크
-            if (distance > detectionRange) continue;
+            if (distance > radarRange) continue;
 
             // 상대방이 내 앞에 있는지 확인 (±90° 이내)
             float bearingAngle = Vector3.SignedAngle(transform.forward, toOther, Vector3.up);
@@ -241,24 +226,11 @@ public class VesselAutoPilot : MonoBehaviour
             bool isGiveWay = bearingAngle > 0;  // 상대가 내 오른쪽 → 내가 양보
 
             // 거리에 따른 긴급도
-            float urgency = 1f - (distance / detectionRange);
+            float urgency = 1f - (distance / radarRange);
 
             // Rudder 계산: 항상 오른쪽으로, 가까울수록 더 강하게
-            float rudderStrength;
-            float speedFactor;
-
-            if (mode == NavigationMode.Radar)
-            {
-                // Radar: 급격하게 회전
-                rudderStrength = 0.5f + urgency * 0.5f;  // 0.5 ~ 1.0
-                speedFactor = isGiveWay ? 0.7f : 1.0f;
-            }
-            else  // Communication
-            {
-                // Communication: 부드럽게 회전, Give-way는 많이 감속
-                rudderStrength = 0.2f + urgency * 0.3f;  // 0.2 ~ 0.5
-                speedFactor = isGiveWay ? 0.3f : 1.0f;   // Give-way는 70% 감속
-            }
+            float rudderStrength = 0.5f + urgency * 0.5f;  // 0.5 ~ 1.0
+            float speedFactor = isGiveWay ? 0.7f : 1.0f;
 
             float adjustedRudder = rudderStrength * dynamics.maxTurnRate;  // 항상 양수 (우현)
             float adjustedSpeed = baseSpeed * speedFactor;
@@ -310,9 +282,8 @@ public class VesselAutoPilot : MonoBehaviour
         if (!Application.isPlaying) return;
 
         // 감지 범위 표시
-        float range = (mode == NavigationMode.Radar) ? radarRange : communicationRange;
-        Gizmos.color = (mode == NavigationMode.Radar) ? new Color(1, 0, 0, 0.2f) : new Color(0, 1, 0, 0.2f);
-        Gizmos.DrawWireSphere(transform.position, range);
+        Gizmos.color = new Color(1, 0, 0, 0.2f);
+        Gizmos.DrawWireSphere(transform.position, radarRange);
 
         // 목적지 표시
         if (hasGoal)

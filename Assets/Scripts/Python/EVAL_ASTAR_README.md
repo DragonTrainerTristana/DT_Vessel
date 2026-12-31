@@ -13,7 +13,7 @@ Unity `WaypointPathFinder.cs`(NavMesh A*) → `VesselManager` → `VesselAgent.S
 1. 격자 A* 로 장애물을 피하는 전역경로 산출 → string-pull → 최소간격 병합
    (Unity `CalculatePath` + `SimplifyPath` 미러: 시작점 제외, 목표 항상 포함)
 2. waypoint 를 `env.goal` 에 하나씩 꽂음 → 정책은 waypoint 를 목표로 인식
-   (`VesselAutoPilot.cs:128` 의 `goalPosition = waypoints[i]` 와 같은 동작)
+   (`VesselAutoPilot.cs:115` 의 `goalPosition = waypoints[i]` 와 같은 동작)
 3. **최종 waypoint 만** 종료 판정 대상. 중간 waypoint 는 종료 안 시킴
 4. 지표는 `eval_ckpt.py` 와 같은 정의·같은 출력 형식 (+ `travel`/`plan`/`excess` 추가)
 
