@@ -11,6 +11,8 @@ cd "$(dirname "$0")/../.." || exit 1                       # 저장소 루트 = 
 stop() { echo "★멈춤: $*"; exit 1; }
 SRC=${VESSEL_UNITY_SRC:-$HOME/Dropbox/Private_Paper_Project/0702_NewVessel}
 [ -f "$SRC/Assets/Scenes/Simulation.unity" ] || stop "Unity 프로젝트 없음($SRC) — VESSEL_UNITY_SRC=<폴더> 를 앞에 붙일 것"
+# 배 모양이 없으면 배 없는 실행 파일이 만들어지고, Unity 가 그것을 저장해 두고 다음 빌드에도 씀 → 시작 전에 멈춤
+find "$SRC/Assets" -name Warship_1.fbx | grep -q . || stop "배·목표점 모양 없음 — 에셋 스토어 자료 'Free Low Poly Vehicle' 폴더를 $SRC/Assets/Prefabs/ 에 먼저 넣을 것(브랜치 unity 의 README '빠진 것')"
 V=$(sed -n 's/^m_EditorVersion: *//p' "$SRC/ProjectSettings/ProjectVersion.txt" | tr -d '\r')
 case "$(uname -s)" in
   Darwin) U=/Applications/Unity/Hub/Editor/$V/Unity.app/Contents/MacOS/Unity; W=/tmp/vessel_unity; P=
