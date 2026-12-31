@@ -69,7 +69,6 @@ public static class GlobalScale
     public const float BASE_SPAWN_RANDOM_OFFSET = 20f;
 
     public const float BASE_AUTOPILOT_RADAR = 40f;
-    public const float BASE_AUTOPILOT_COMM = 100f;
     public const float BASE_AUTOPILOT_GOAL = 10f;
 
     public const float BASE_COMM_RANGE = 2100f;           // 통신 파트너/시각화 범위 (×VESSEL_SCALE 0.2=420m). Python COMM_RANGE와 매칭. 아래 COLREGS_DETECTION(보상)과 분리
@@ -123,7 +122,6 @@ public static class GlobalScale
     public const float MIN_WAYPOINT_DIST = BASE_MIN_WAYPOINT_DIST * MAP_SCALE;
 
     public const float AUTOPILOT_RADAR = BASE_AUTOPILOT_RADAR * VESSEL_SCALE;
-    public const float AUTOPILOT_COMM = BASE_AUTOPILOT_COMM * VESSEL_SCALE;
     public const float AUTOPILOT_GOAL = BASE_AUTOPILOT_GOAL * VESSEL_SCALE;
 
     public const float COMM_RANGE = BASE_COMM_RANGE * VESSEL_SCALE;
