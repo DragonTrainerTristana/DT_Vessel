@@ -331,7 +331,8 @@ def comm_gather(policy, env, x, goal, self_s, sit, K, send_mask=None, recv_mask=
         _rm = recv_mask.view(1, N, 1, 1) if recv_mask.dim() == 1 else recv_mask.view(E, N, 1, 1)
         pmask = pmask * _rm.to(pmask.dtype)
     b = torch.arange(E, device=dev)[:, None, None]            # [E,1,1]
-    px = x[b, topi]                                            # [E,N,Kc,F*S]
+    _dead = msg_override is None and policy.msg_dead()         # ★2026-12-31 VESSEL_FAST: 0 만 곱해지는 옛 무전기 계산 생략
+    px = (x[..., :1] if _dead else x)[b, topi]                 # [E,N,Kc,F*S]  px 는 msg_actor 만 읽음 → 생략할 땐 한 칸만 저장
     pg = goal[b, topi]                                         # [E,N,Kc,2]
     ps = self_s[b, topi]                                       # [E,N,Kc,4]
     psit = sit[b, topi]                                        # [E,N,Kc]
@@ -442,7 +443,10 @@ def comm_gather(policy, env, x, goal, self_s, sit, K, send_mask=None, recv_mask=
     #   메시지를 배당 1회(E*N)만 만들고 gather 한다. networks._get_others_msg(Unity 경로)와 동일한 방식이며
     #   msg_actor 가 sample 단위 함수(MoE 라우팅도 자기 situation)라 결과는 수학적으로 동일하다.
     #   ⚠️px/pg/ps/psit 는 update(evaluate_actions)가 sender→receiver gradient 용으로 쓰므로 그대로 반환한다.
-    msg_all = policy.msg_actor(x, goal, self_s, sit) if msg_override is None else msg_override
+    if _dead:
+        msg_all = x.new_zeros(E, N, policy.msg_dim)
+    else:
+        msg_all = policy.msg_actor(x, goal, self_s, sit) if msg_override is None else msg_override
     msg_part = msg_all[b, topi].reshape(E * N, Kc, -1)                        # [E*N,Kc,MSG_DIM] gather
     # ★집계 3분기 — networks.evaluate_actions 의 분기와 *같은 순서·같은 함수형*이어야 PPO ratio 가 유효하다.
     #   우선순위: attention > pos_ground > sum/mean/scale. 마지막에 msg_gain 까지 동일하게 건다.
@@ -732,6 +736,8 @@ def main():
                             perpair_coef=cfg.PERPAIR_COEF,
                             perpair_exp=3.0)
     policy = CNNPolicy(MSG_DIM, cfg.CONTINUOUS_ACTION_SIZE, FRAMES).to(device)
+    if cfg.FAST:
+        print(f"[fast] VESSEL_FAST=1 - 옛 무전기 계산 생략={policy.msg_dead()}, 먼 배 레이더 미리 거르기, 기록 묶기, 분포 인자 검사 끔", flush=True)
     opt = torch.optim.Adam(policy.parameters(), lr=cfg.LEARNING_RATE)
     vnorm = ValueNorm(device)   # ★리턴 정규화 (critic 출력 = 정규화 공간)
 
@@ -893,8 +899,6 @@ def main():
     _gdefer = _grad_tele and cfg.GRAD_TELEMETRY_DEFER
     _GK = ('ctr', 'cri', 'msg', 'comm', 'aux', 'total', 'clip')
     _gacc_t = None
-    if not cfg.VALIDATE_ARGS:
-        torch.distributions.Distribution.set_default_validate_args(False)
     # ★2026-09-26 구간 시간 측정 (VESSEL_TIMING=1, 기본 0 = stdout 한 글자도 안 바뀜). rollout / update 벽시계를 따로 재서
     #   5-update 로그 줄 끝에 붙인다. cuda.synchronize 는 계산·RNG 를 건드리지 않는다(측정 전용). 기본 0 이면 호출 자체가 없음.
     _timing = cfg.TIMING

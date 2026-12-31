@@ -1194,13 +1194,25 @@ class VesselBatchEnv:
 
         # (b) ray vs 타선 OBB (선박 box world 14.18(len,Z)×1.93(beam,X), heading 회전) — j 축 청크, 자기자신은 eye 로 제외
         eye = torch.eye(N, dtype=torch.bool, device=self.device)   # 옛 self_mask(j 마다 zeros+[j]=True) 를 한 번에
-        o4, wx4, wz4 = origin[:, :, None, :], wx[:, :, None, :], wz[:, :, None, :]    # [E,N,1,·]
-        for j0 in range(0, N, chunk):
-            j1 = min(N, j0 + chunk)
-            cand = self._obb_cand(o4, wx4, wz4, pos[:, None, j0:j1, :],
-                                  cos_h[:, None, j0:j1, None], sin_h[:, None, j0:j1, None],
-                                  eye[None, :, j0:j1, None])                             # [E,N,Jc,R], 무효 = +inf
-            best = torch.minimum(best, cand.amin(dim=2))
+        if _cfg.FAST:
+            # ★2026-12-31 VESSEL_FAST: 중심 거리가 레이더 반경 + 배 반대각선(+1 m 여유)을 넘는 쌍은 반경 안 후보를 못 만든다
+            #   → 빼도 min 이 같음(비트동일). 남은 쌍은 아래와 같은 _obb_cand 식.
+            reach = RADAR_RANGE + math.hypot(SHIP_HALF_LEN, SHIP_HALF_BEAM) + 1.0
+            ddx = pos[:, :, None, 0] - pos[:, None, :, 0]
+            ddz = pos[:, :, None, 1] - pos[:, None, :, 1]
+            e, i, j = ((ddx * ddx + ddz * ddz <= reach * reach) & ~eye).nonzero(as_tuple=True)   # 호스트 동기 1회
+            if e.numel():
+                cand = self._obb_cand(origin[e, i], wx[e, i], wz[e, i], pos[e, j],
+                                      cos_h[e, j][:, None], sin_h[e, j][:, None], torch.zeros_like(e, dtype=torch.bool)[:, None])
+                best = best.view(E * N, R).scatter_reduce(0, (e * N + i)[:, None].expand(-1, R), cand, reduce='amin').view(E, N, R)
+        else:
+            o4, wx4, wz4 = origin[:, :, None, :], wx[:, :, None, :], wz[:, :, None, :]    # [E,N,1,·]
+            for j0 in range(0, N, chunk):
+                j1 = min(N, j0 + chunk)
+                cand = self._obb_cand(o4, wx4, wz4, pos[:, None, j0:j1, :],
+                                      cos_h[:, None, j0:j1, None], sin_h[:, None, j0:j1, None],
+                                      eye[None, :, j0:j1, None])                             # [E,N,Jc,R], 무효 = +inf
+                best = torch.minimum(best, cand.amin(dim=2))
 
         # (c) ray vs 벽 (아레나 경계 4개 축평행 선분) — 축평행 box라 간단히 경계 평면 교차
         best = self._ray_walls(origin, wx, wz, best)

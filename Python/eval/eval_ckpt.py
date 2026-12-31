@@ -112,6 +112,8 @@ def main():
                         comm_groups=_cg, allow_fields_mismatch=args.allow_fields_mismatch,
                         sim_from_env=tuple(k.strip() for k in args.sim_from_env.split(',') if k.strip()))
     policy = _r.policy
+    if cfg.FAST:
+        print(f"[fast] VESSEL_FAST=1 - 옛 무전기 계산 생략={policy.msg_dead()}, 먼 배 레이더 미리 거르기, 분포 인자 검사 끔", flush=True)
     args.max_partners = _r.max_partners
     env = make_env_from_snapshot(_r.snap, device=dev, num_envs=E, seed=args.seed, n_vessels=N,
                                  ring=args.ring, crossing=args.crossing, tag='[eval]')

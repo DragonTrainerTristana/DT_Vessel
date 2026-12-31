@@ -33,6 +33,8 @@ from config import (STATE_SIZE, RADAR_FEAT_DIM, USE_COMMUNICATION,
 
 import config as _cfg   # ★2026-09-10: 아래 전역의 기본값은 config.py 가 정본. 체크포인트 복원은 이 전역을 덮어쓴다(ckpt_io).
 _RADAR_LEAKY = _cfg.RADAR_ACT == 'leaky'
+if not _cfg.VALIDATE_ARGS:      # ★2026-12-31 학습기에서 옮김: 평가도 networks 를 import 하므로 같이 적용됨
+    torch.distributions.Distribution.set_default_validate_args(False)
 
 # ★2026-09-07 레이더 인코더 head 스위치: VESSEL_RADAR_HEAD=flat(기본, 비트동일) | bottleneck
 #   왜 — fc(2880→30) 붕괴의 원인이 *fan-in* 임을 측정으로 확정함.
@@ -1269,6 +1271,13 @@ class CNNPolicy(nn.Module):
             others_msg = others_msg * msg_gain
         return others_msg
 
+    def msg_dead(self):
+        """★2026-12-31 VESSEL_FAST: 옛 무전기 출력에 0 만 곱해 쓰는 설정인가 → 계산을 건너뛰어도 결과가 같음.
+        COMM_LATENT 는 attention 집계(aggregate_batch)에서만 곱해지므로 다른 집계에서는 항상 False.
+        CLIP_PER_MODULE=0 도 False: 전체를 한 벡터로 자르면 0 기울기 칸 수가 norm 합산 묶음을 바꿔 끝자리가 달라질 수 있음."""
+        return (_cfg.FAST and self.use_attention and COMM_LATENT == 0.0
+                and _cfg.AUX_LOSS_SCALE == 0.0 and _cfg.CLIP_PER_MODULE and not USE_ORACLE)
+
     def _central_critic_active(self):
         """중앙 critic 브랜치(glob_enc)가 *실제로* 만들어졌는지 — 모듈 상수 대신 인스턴스로 판정.
         (eval_ckpt가 networks.CENTRAL_CRITIC를 ckpt 스니핑 값으로 덮어쓴 뒤 생성하므로 상수 독해는 부정확)."""
@@ -1373,7 +1382,10 @@ class CNNPolicy(nn.Module):
 
             # ★완전분리 MoE: 파트너 메시지를 *각 파트너의 situation*으로 라우팅(sender 코어). rollout forward의
             #   msg=msg_actor(...,situation)와 동일 함수형 → PPO ratio 유효. partner_situations[N,K]는 rollout서 저장.
-            msg_part = self.msg_actor(partner_x, partner_goal, partner_self, partner_situations)  # [N,K,msg_dim]
+            if partner_relpos is not None and self.msg_dead():      # ★2026-12-31 VESSEL_FAST (rollout = comm_gather 와 같은 조건)
+                msg_part = partner_goal.new_zeros(*partner_goal.shape[:2], self.msg_dim)
+            else:
+                msg_part = self.msg_actor(partner_x, partner_goal, partner_self, partner_situations)  # [N,K,msg_dim]
             Kc = partner_mask.sum(dim=1, keepdim=True).clamp(min=1.0)                       # [N,1,1] 실제 파트너 수
             if partner_relpos is not None and partner_relpos.shape[-1] != self.relpos_dim:
                 raise RuntimeError(f"partner_relpos 마지막 차원 {partner_relpos.shape[-1]} != relpos_dim {self.relpos_dim} "
