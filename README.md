@@ -7,8 +7,7 @@
 
 1. Unity **6000.2.8f1** 설치
 2. 받기: `git clone -b unity https://github.com/DragonTrainerTristana/DT_Vessel.git`
-3. 배·목표점 모양 넣기: 아래 '빠진 것' 1번. **안 넣으면 빌드는 되지만 배와 목표점이 없음**
-4. Unity Hub → Add → 받은 폴더 → `Assets/Scenes/Simulation.unity`
+3. Unity Hub → Add → 받은 폴더 → `Assets/Scenes/Simulation.unity`
 
 ## 실행 파일 만들고 검사하기
 
@@ -30,14 +29,15 @@ VESSEL_UNITY_SRC="$PWD" bash Assets/Scripts/Python/fidelity/build_unity.sh
 | `Assets/Scripts/` | C#(`Agent/` `Management/` `Navigation/`) · 학습 코드(`Python/`) |
 | `Assets/Settings/` · `ProjectSettings/` · `Packages/` | 화면 · 프로젝트 · 패키지 설정 |
 
-## 빠진 것
+## 공개로 바꾸기 전에
 
-1. **배·목표점 모양**: 에셋 스토어 무료 자료 `Free Low Poly Vehicle` 2.00. 약관상 원본 파일을 공개 저장소에 못 올림
-   - 받는 곳: https://assetstore.unity.com/packages/3d/vehicles/free-low-poly-vehicle-265813 (지금 이름 Free Stylized Vehicle)
-   - 원래 프로젝트가 있으면 `Assets/Prefabs/Free Low Poly Vehicle` 폴더를 같은 자리에 복사해도 됨
-   - 실제로 쓰는 것은 `Models/Warship_1.fbx`(배) · `Models/Ballon_1.fbx`(목표점) 둘
-   - 이 자료 없이 Unity 창에서 이미 빌드했으면, 자료를 넣고 `Library/PlayerDataCache` 폴더를 지운 뒤 다시 빌드. 안 지우면 Unity 가 저장해 둔 '배 없는 결과'를 또 씀
-2. 학습된 모델(`.onnx`), 분석 그림, Unity 가 다시 만드는 파일(`Library` 등)
+- 배 · 목표점 모양(`Assets/Prefabs/Free Low Poly Vehicle`)은 에셋 스토어 자료임. 약관상 원본 파일을 공개 저장소에 둘 수 없음
+- 파일을 지워도 옛 기록에 남음 → 공개할 때는 이 브랜치를 빼거나 새 저장소를 만들 것
+
+## 안 올린 것
+
+- 9월 분석 그림(`Assets/Analysis_m1_20260901`): 무너진 시드를 다른 시드로 바꿔 그린 그림이라 뺌
+- Unity 가 다시 만드는 파일(`Library` 등)
 
 ## 뺀 코드
 

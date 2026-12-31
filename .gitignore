@@ -21,13 +21,6 @@
 # build_unity.sh 의 결과 글
 /runs/
 
-# 에셋 스토어 자료: 약관상 공개 저장소에 원본 파일을 못 올림 (README '빠진 것')
-Free Low Poly Vehicle*
-
-# 학습된 모델
-*.onnx
-*.onnx.meta
-
 # 코드 폴더를 열 때 Unity 가 새로 만드는 .meta
 /Assets/Scripts/Python/**/*.meta
 /Assets/Scripts/docs.meta
