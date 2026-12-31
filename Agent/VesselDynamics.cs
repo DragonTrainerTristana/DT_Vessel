@@ -35,13 +35,22 @@ public class VesselDynamics : MonoBehaviour
     private Vector3 initialPosition;
     private Quaternion initialRotation;
 
+    // ★2026-12-31 VESSEL_DYN_PROFILE=imo: Python 학습기의 imo 움직임(config.dyn_profile_constants)과 같은 식·숫자.
+    //   이 스위치 하나로 관측 370번째 숫자(최고 속력)·도착 거리·출발 방식도 같이 바뀐다(VesselAgent·VesselManager). 미설정 = 옛 동작 그대로.
+    public static readonly bool Imo = string.Equals(System.Environment.GetEnvironmentVariable("VESSEL_DYN_PROFILE"), "imo",
+                                                    System.StringComparison.OrdinalIgnoreCase);
+    public const float SHIP_LENGTH = 14.18316f;        // 충돌 박스 길이 L [m] (config.SHIP_LEN_M)
+    private const float R_FULL = 2f * SHIP_LENGTH;     // 전타 선회반경 = 2 L, 속력과 무관
+    private const float FLEET_MAX_SPEED = 1.8f;        // 회전 숫자(관측 363번) 분모의 기준 속력
+
     public float CurrentSpeed { get { return currentSpeed; } }
     public float RudderAngle { get { return rudderAngle; } }
     public float CommandedRudderAngle { get { return commandedRudderAngle; } }
     public float YawRate { get { return yawRate; } }
 
     // 실제 최대 yaw rate (°/s): speedRatio=1일 때 최대값
-    public float MaxYawRate { get { return maxTurnRate * rudderEffectiveness * (10.0f / length) * (beam / 2.0f); } }
+    public float MaxYawRate { get { return Imo ? FLEET_MAX_SPEED / R_FULL * Mathf.Rad2Deg
+                                              : maxTurnRate * rudderEffectiveness * (10.0f / length) * (beam / 2.0f); } }
 
     private void Awake()
     {
@@ -54,6 +63,13 @@ public class VesselDynamics : MonoBehaviour
         brakeRate = GlobalScale.BRAKE;
         rudderRate = GlobalScale.RUDDER_RATE; // 타속 기본값 (env override는 VesselAgent.Initialize)
         // maxTurnRate, dragCoefficient, rudderEffectiveness: 각도/무차원 - 유지
+        if (Imo)
+        {
+            accelerationRate = 0.01f;
+            decelerationRate = 0.004f;
+            dragCoefficient = 0.005f;
+            rudderRate = 3f;
+        }
     }
 
     public void Initialize(Rigidbody rigidbody)
@@ -70,6 +86,11 @@ public class VesselDynamics : MonoBehaviour
             {
                 rb.gameObject.transform.localScale = GlobalScale.TRANSFORM_SCALE;
                 rb.mass *= GlobalScale.MASS_SCALE;
+                if (Imo)   // 프리팹의 충돌 박스는 뱃머리 쪽으로 0.16 m 치우침. Python 은 배 위치가 박스 한가운데
+                {
+                    BoxCollider box = rb.GetComponent<BoxCollider>();
+                    box.center = new Vector3(box.center.x, box.center.y, 0f);
+                }
                 scaleApplied = true;
             }
         }
@@ -133,7 +154,8 @@ public class VesselDynamics : MonoBehaviour
         float turnFactor = rudderEffectiveness * lengthFactor * beamFactor;
         
         // 5. 회전 속도(yaw rate) 업데이트
-        yawRate = effectiveRudderAngle * turnFactor;
+        yawRate = Imo ? rudderAngle / maxTurnRate * currentSpeed / R_FULL * Mathf.Rad2Deg
+                      : effectiveRudderAngle * turnFactor;
         
         // 6. 물리 업데이트
         if (!float.IsNaN(currentSpeed) && !float.IsInfinity(currentSpeed))
@@ -165,6 +187,13 @@ public class VesselDynamics : MonoBehaviour
     public void SetTargetSpeed(float speed)
     {
         targetSpeed = Mathf.Clamp(speed, 0f, maxSpeed);
+    }
+
+    /// <summary>가속 없이 이 속력에서 바로 출발 (imo 전용, Python _respawn 과 같음).</summary>
+    public void StartAtSpeed(float speed)
+    {
+        SetTargetSpeed(speed);
+        currentSpeed = targetSpeed;
     }
 
     public void SetBraking(bool brake)

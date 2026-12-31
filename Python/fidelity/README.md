@@ -1,3 +1,9 @@
+# 지금 쓰는 것 (2026-12-31)
+
+- `build_unity.sh` — 이 클론의 C# 으로 Unity 실행 파일을 만들고 이어서 검사까지 함. Windows Git Bash 한 줄, Mac 도 됨. 빌드는 Dropbox 밖(`C:\work\VesselUnity`).
+- `unity_build_check.py` — 실행 파일이 지금 학습 설정(imo · 원통 없음 · 목표 400 m 이상 · 숫자 370개)대로 움직이는지 Python 시뮬레이터와 나란히 돌려 비교. `--old` = 스위치를 끈 옛 설정.
+- 아래 7월 도구 두 개는 숫자 369개 · agile 설정 전용.
+
 # radar_fidelity_compare.py · unity_fidelity_compare.py — 이동됨 (2026-09-14)
 
 원위치 `Python/radar_fidelity_compare.py` · `Python/unity_fidelity_compare.py`.

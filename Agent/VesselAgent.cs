@@ -316,7 +316,7 @@ public class VesselAgent : Agent
 
         radarObsSize = GlobalScale.RADAR_RAYS;   // 360 raw ray (min-pool 제거)
         goalNormK = GlobalScale.GOAL_NORM_K;
-        goalReachedDistance = GlobalScale.GOAL_REACHED;
+        goalReachedDistance = VesselDynamics.Imo ? VesselDynamics.SHIP_LENGTH / 2f : GlobalScale.GOAL_REACHED;
         waypointReachedDistance = GlobalScale.WAYPOINT_REACHED;
         proximityThreshold = radarRange * 0.35f;   // ~30m 유지 (radar 84m로 줄여도 회피 반응거리 보존: 0.25→0.35). 관측만 줄이고 회피는 고정
         proximityPenaltyCoef = -2.0f;   // prefab 무시 강제. 근접 시 goal-rush(+1.3) 확실히 이기게
@@ -330,7 +330,7 @@ public class VesselAgent : Agent
         var behaviorParams = GetComponent<BehaviorParameters>();
         if (behaviorParams != null)
         {
-            behaviorParams.BrainParameters.VectorObservationSize = radarObsSize + 2 + 4 + 2 + 1;
+            behaviorParams.BrainParameters.VectorObservationSize = ObsSize;
             behaviorParams.BrainParameters.NumStackedVectorObservations = 1;
         }
 
@@ -438,9 +438,13 @@ public class VesselAgent : Agent
             transform.rotation = initialRotation;
         }
 
+        // imo: 최고 속력을 출발할 때마다 새로 뽑음 (Python _respawn 과 같음. 옛 동작은 Initialize 에서 한 번)
+        if (VesselDynamics.Imo) vesselDynamics.maxSpeed = baseMaxSpeed * Random.Range(speedMultMin, speedMultMax);
+
         // RespawnVessel 이후에 초기 속도 설정 (ResetState가 targetSpeed=0으로 덮어쓰는 문제 방지)
         float initialSpeed = Random.Range(0.2f, 0.5f) * vesselDynamics.maxSpeed;
-        vesselDynamics.SetTargetSpeed(initialSpeed);
+        if (VesselDynamics.Imo) vesselDynamics.StartAtSpeed(initialSpeed);
+        else vesselDynamics.SetTargetSpeed(initialSpeed);
 
         if (hasGoal) previousDistanceToGoal = Vector3.Distance(transform.position, goalPosition);
 
@@ -955,6 +959,9 @@ public class VesselAgent : Agent
         }
     }
 
+    // 369 = radar(360) + goal(2) + self(4) + position(2) + situation(1). imo 는 최고 속력(m/s) 하나를 뒤에 더해 370.
+    private int ObsSize { get { return radarObsSize + 2 + 4 + 2 + 1 + (VesselDynamics.Imo ? 1 : 0); } }
+
     public override void CollectObservations(VectorSensor sensor)
     {
         radar.ScanRadar();
@@ -963,7 +970,7 @@ public class VesselAgent : Agent
         {
             // 369D = radar(360 raw ray) + goal(2) + self(4) + position(2) + situation(1)
             // ⚠️ zero-fill 개수는 VectorObservationSize와 정확히 일치해야 함(불일치 시 ML-Agents 연결 shape 에러)
-            for (int i = 0; i < radarObsSize + 2 + 4 + 2 + 1; i++) sensor.AddObservation(0f);
+            for (int i = 0; i < ObsSize; i++) sensor.AddObservation(0f);
             return;
         }
 
@@ -1001,6 +1008,9 @@ public class VesselAgent : Agent
 
         // 총 관측 차원: 360 (radar raw ray) + 2 (goal) + 4 (self) + 2 (position) + 1 (situation) = 369D
         // position·situation은 Python 라우팅/통신 계산용으로만 사용 (네트워크 입력 제외)
+
+        // ========== 5. 최고 속력 (imo 전용, 370번째) - Python 이 실제 속력을 되살려 상대 배 정보를 계산하는 데 씀 ==========
+        if (VesselDynamics.Imo) sensor.AddObservation(vesselDynamics.maxSpeed);
     }
 
     public void SetGoal(Vector3 position)

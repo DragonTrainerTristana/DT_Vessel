@@ -141,6 +141,23 @@ public class VesselManager : MonoBehaviour
         minGoalDistance = GlobalScale.MIN_GOAL_DISTANCE;
         minSpawnDistance = GlobalScale.MIN_SPAWN_DISTANCE;
         navMeshSnapRadius = GlobalScale.NAVMESH_SNAP_RADIUS;
+
+        // ★2026-12-31 imo: 경기장(맨 위 부모)을 원점으로 옮김. 장면의 x=-17262 에서는 위치를 0.002 m 단위로만 셀 수 있어
+        //   한 걸음(0.01–0.07 m)이 반올림되고, 400 m 넘는 항해 끝에 Python 과 약 7 m 어긋났음(실측). 경기장 하나만 켜진 장면 전제(둘이면 겹침)
+        if (VesselDynamics.Imo)
+        {
+            transform.root.position = new Vector3(0f, transform.root.position.y, 0f);
+            Physics.SyncTransforms();   // 없으면 첫 레이더에 벽이 안 보임
+        }
+
+        // 아래 스위치 2개는 Python 과 같은 이름. 미설정 = 옛 동작 그대로
+        string envGoal = System.Environment.GetEnvironmentVariable("VESSEL_MIN_GOAL_DIST");   // 출발점-목표 최소 거리 [m]
+        if (!string.IsNullOrEmpty(envGoal) && float.TryParse(envGoal, out float g) && g > 0f) minGoalDistance = g;
+        if (System.Environment.GetEnvironmentVariable("VESSEL_OBSTACLES") == "none")          // 원통만 끔(벽은 BoxCollider 라 남음)
+        {
+            foreach (GameObject o in GameObject.FindGameObjectsWithTag("Obstacle"))
+                if (o.GetComponent<CapsuleCollider>() != null) o.SetActive(false);
+        }
     }
 
     void Start()

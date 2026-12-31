@@ -75,6 +75,9 @@
 | `Python/networks.py` | fc2 입력 :482 / :604 / :861, `SIT_INPUT_DIM` :149 |
 
 - Unity 빌드 obs 크기 ≠ 369면 연결 시 RuntimeError(build trap, `_archive/unity_path_2026-09/main.py`).
+- ★2026-12-31 Unity 를 `VESSEL_DYN_PROFILE=imo` 로 띄우면 배마다 숫자 **370개**(끝 = 최고 속력 m/s). 네트워크 입력은 그대로 369 — 370번째는 Python 이 떼어 상대 배 정보 계산에만 씀.
+  같은 스위치가 켜는 것: imo 움직임 · 도착 7.09 m · 출발할 때마다 최고 속력 새로 뽑기 · 출발 속력 20–50 % · 충돌 박스 가운데 맞춤 · 경기장 원점 이동. C# 이 따로 읽는 것: `VESSEL_OBSTACLES=none` · `VESSEL_MIN_GOAL_DIST`. 미설정 = 옛 빌드와 같은 숫자.
+  실행 파일 만들기 + 검사 = `bash Python/fidelity/build_unity.sh`. C# 을 바꾸면 다시 돌릴 것.
 
 ---
 
