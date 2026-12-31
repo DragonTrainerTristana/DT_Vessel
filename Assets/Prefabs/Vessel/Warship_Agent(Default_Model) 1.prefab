@@ -1,0 +1,223 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &5941579119121557372
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: feade0d92a3d6254f9c6a1f5f4be1e08, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.02
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: feade0d92a3d6254f9c6a1f5f4be1e08, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.02
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: feade0d92a3d6254f9c6a1f5f4be1e08, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.02
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: feade0d92a3d6254f9c6a1f5f4be1e08, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -142.32
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: feade0d92a3d6254f9c6a1f5f4be1e08, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: feade0d92a3d6254f9c6a1f5f4be1e08, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -292.80267
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: feade0d92a3d6254f9c6a1f5f4be1e08, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: feade0d92a3d6254f9c6a1f5f4be1e08, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: feade0d92a3d6254f9c6a1f5f4be1e08, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: feade0d92a3d6254f9c6a1f5f4be1e08, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: feade0d92a3d6254f9c6a1f5f4be1e08, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: feade0d92a3d6254f9c6a1f5f4be1e08, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: feade0d92a3d6254f9c6a1f5f4be1e08, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: feade0d92a3d6254f9c6a1f5f4be1e08, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 6455181d820d24916900b207d77c69da, type: 2}
+    - target: {fileID: -4266287107814069033, guid: feade0d92a3d6254f9c6a1f5f4be1e08, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: bc183949a28d649a3bda4881926911b0, type: 2}
+    - target: {fileID: 919132149155446097, guid: feade0d92a3d6254f9c6a1f5f4be1e08, type: 3}
+      propertyPath: m_Name
+      value: Warship_Agent(Default_Model) 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1221855087443760238, guid: feade0d92a3d6254f9c6a1f5f4be1e08, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: bc183949a28d649a3bda4881926911b0, type: 2}
+    - target: {fileID: 2943053468727384349, guid: feade0d92a3d6254f9c6a1f5f4be1e08, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: bc183949a28d649a3bda4881926911b0, type: 2}
+    - target: {fileID: 8164635528971478595, guid: feade0d92a3d6254f9c6a1f5f4be1e08, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: bc183949a28d649a3bda4881926911b0, type: 2}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: feade0d92a3d6254f9c6a1f5f4be1e08, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6855717111416533643}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: feade0d92a3d6254f9c6a1f5f4be1e08, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3152259095775076864}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: feade0d92a3d6254f9c6a1f5f4be1e08, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1300393618877024826}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: feade0d92a3d6254f9c6a1f5f4be1e08, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7824571058036877815}
+  m_SourcePrefab: {fileID: 100100000, guid: feade0d92a3d6254f9c6a1f5f4be1e08, type: 3}
+--- !u!1 &6824593268006935085 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: feade0d92a3d6254f9c6a1f5f4be1e08, type: 3}
+  m_PrefabInstance: {fileID: 5941579119121557372}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &6855717111416533643
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6824593268006935085}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c1c03c03e031442baa5a5397dc4cdb4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VesselAgent
+  agentParameters:
+    maxStep: 0
+  hasUpgradedFromAgentParameters: 1
+  MaxStep: 0
+  vesselDynamics: {fileID: 0}
+  maxEpisodeSteps: 15000
+  arrivalReward: 100
+  goalDistanceCoef: 1
+  collisionPenalty: -100
+  colregsRewardCoef: 0.45
+  enableColregsReward: 1
+  angleRewardCoef: 0.5
+  forwardSpeedBonus: 0.1
+  timePenalty: -0.1
+  lowSpeedThreshold: 0.2
+  lowSpeedPenalty: -0.15
+  goalReachedDistance: 15
+  goalNormK: 150
+  goalPosition: {x: 0, y: 0, z: 0}
+  hasGoal: 0
+  waypointReachedDistance: 20
+  intermediateWaypointReward: 15
+  radar: {fileID: 0}
+  radarRange: 200
+  radarObsSize: 360
+  radarDetectionLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  proximityThreshold: 50
+  proximityPenaltyCoef: -0.15
+  proximitySectorAngle: 45
+  enableSmoothnessReward: 0
+  smoothnessCoef: -0.05
+  commandMismatchCoef: -0.03
+  fuelCoef: -0.02
+  earlyAvoidCoef: 0.3
+  collisionCourseCoef: -0.8
+--- !u!114 &3152259095775076864
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6824593268006935085}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d1c4e0b1822b495aa52bc52839ecb30, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.ML-Agents::Unity.MLAgents.Policies.BehaviorParameters
+  m_BrainParameters:
+    VectorObservationSize: 43
+    NumStackedVectorObservations: 1
+    m_ActionSpec:
+      m_NumContinuousActions: 2
+      BranchSizes: 
+    VectorActionSize: 02000000
+    VectorActionDescriptions: []
+    VectorActionSpaceType: 1
+    hasUpgradedBrainParametersWithActionSpec: 1
+  m_Model: {fileID: 0}
+  m_InferenceDevice: 0
+  m_BehaviorType: 0
+  m_BehaviorName: VesselBehavior
+  TeamId: 0
+  m_UseChildSensors: 1
+  m_UseChildActuators: 1
+  m_DeterministicInference: 0
+  m_ObservableAttributeHandling: 0
+--- !u!114 &1300393618877024826
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6824593268006935085}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3a5c9d521e5ef4759a8246a07d52221e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.ML-Agents::Unity.MLAgents.DecisionRequester
+  DecisionPeriod: 10
+  TakeActionsBetweenDecisions: 1
+--- !u!65 &7824571058036877815
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6824593268006935085}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 9.637068, y: 24.391113, z: 70.915794}
+  m_Center: {x: 0.00001001358, y: 12.195557, z: 0.7895012}

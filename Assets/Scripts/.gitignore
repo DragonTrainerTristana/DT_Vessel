@@ -1,0 +1,76 @@
+# ─────────────────────────────────────────────────────────────
+# Vessel ML-Agent .gitignore
+# git root = Assets/Scripts/. C# 코드(+ .cs.meta / 폴더.meta)는 추적,
+# Python 학습/로그/시각화 산출물과 OS 잡파일은 제외.
+# ─────────────────────────────────────────────────────────────
+
+# Python 캐시
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# OS / 에디터 잡파일
+.DS_Store
+Thumbs.db
+
+# 학습 로그·ground-truth 로그·데이터 (per-run 재생성)
+Python/logs/
+*.log
+*.csv
+
+# 시각화 스크립트 (프로젝트 규칙: plot/그래프 생성 스크립트는 GitHub에 안 올림)
+Python/plot_*.py
+Python/gen_*graphs*.py
+Python/mock_*.py
+Python/something.md
+
+# 로컬 전용 분석 스크립트 — 공개 repo 제외
+Python/analyze_mixed.py
+
+# Claude Code — 로컬 설정만 제외. 지침 문서(CLAUDE.md)·에이전트 정의는 추적(코드와 같이 리뷰되게)
+# 2026-09-10: 통째 제외 상태로 3개월간 CLAUDE.md 가 코드와 어긋나 git 이력 0건이었음 → 추적으로 전환
+.claude/*
+!.claude/CLAUDE.md
+!.claude/agents/
+
+# 모델·피규어·궤적 데이터 (Assets 밖이 정석이나 가드)
+models/
+figures/
+trajectory_data/
+
+# 임시/우발 산출물
+Python/C*Temprisk_calc.py
+
+# Unity .meta: 코드 자산(.cs)·폴더 .meta만 추적, 나머지 비자산 .meta는 노이즈라 제외
+# (이미 추적 중인 .cs.meta / 폴더.meta 는 gitignore 영향 없음 — tracked 유지)
+*.py.meta
+*.md.meta
+*.txt.meta
+*.sh.meta
+*.ps1.meta
+*.bat.meta
+*.tex.meta
+*.csv.meta
+*.log.meta
+
+# 추적 안 하는 폴더의 Unity 디렉터리 .meta (logs/trajectory_data/Vessel_Training)
+Python/logs.meta
+Python/trajectory_data.meta
+Vessel_Training.meta
+
+# ─── 2026-09-05 재현 브랜치 정리 ───
+# 편집 중 남은 백업본 (디스크에는 남기고 추적만 제외)
+*.bak_*
+# 체크포인트: Dropbox 트리 밖 보관이 원칙 (바탕화면 날짜폴더)
+*.pt
+*.pth
+# 진단 스크립트가 뱉는 원본 결과
+Python/*.jsonl
+
+# run_repro.sh 출력(로그·CSV·평가 txt). 결과는 runs/ 규약대로 git 밖에서 관리 (2026-09-11)
+Python/_repro_out*/
+
+# Understand-Anything 지식그래프 산출물 (2026-09-17, 재생성 가능)
+.ua/
+.ua.meta
